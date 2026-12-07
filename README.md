@@ -37,7 +37,7 @@ Run the tests with:
 pnpm test
 ```
 
-It builds the site and runs the Node regression tests in [tests/site.test.mjs](tests/site.test.mjs). They cover the generated routes, social preview metadata, the 404 page, redirects, script delivery, security headers and theme storage failures. Type-check with `pnpm check`.
+It builds the site and runs the Node regression tests in [tests/site.test.mjs](tests/site.test.mjs). They cover the generated routes, social preview metadata, the 404 page, redirects, script delivery, security headers and theme storage failures.
 
 ## How it works
 
@@ -49,7 +49,7 @@ Browser ─► Cloudflare edge ─► static assets (dist/)
 |-----------|------|
 | `src/pages/` | Routes: the home page, one page per note under `/notes/`, and the 404 page. |
 | `src/content/` | Projects and notes, one folder per entry with its `index.md` and images. |
-| `src/components/`, `src/layouts/` | Astro components and the shared page layout. |
+| `src/components/`, `src/layouts/` | Astro components, the base page layout and the article layout shared by notes and policy pages. |
 | `src/styles/` | The brand's colour and type tokens. |
 | `public/` | Files copied as they are: icons, the social preview images, the theme initializer, [`_headers`](public/_headers) and [`_redirects`](public/_redirects). |
 | `scripts/` | [`brand-images.mjs`](scripts/brand-images.mjs), which generates the social preview images and favicons. |
@@ -74,7 +74,7 @@ To update, run `pnpm deploy` again. There is no server state, so a deploy loses 
 - **Escaped text.** Strings are rendered as escaped text, not raw HTML. Inline styles stay allowed because Markdown content and syntax highlighting need them.
 - **Validated theme input.** The theme setting accepts only `light` or `dark`, so stored values can't inject anything.
 
-Run `pnpm audit` after updating dependencies. A clean audit does not prove the site has no vulnerabilities. TypeScript is pinned to 5.x because `@astrojs/check` doesn't support TypeScript 7 yet.
+Run `pnpm audit` after updating dependencies. A clean audit does not prove the site has no vulnerabilities.
 
 ## License
 

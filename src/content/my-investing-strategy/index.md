@@ -6,7 +6,6 @@ tags:
   - 'Investing'
   - 'Personal Finance'
   - 'ETF'
-draft: false
 type: 'note'
 ---
 

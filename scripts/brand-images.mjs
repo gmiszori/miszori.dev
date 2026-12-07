@@ -134,7 +134,7 @@ function readProjects() {
       const front = source.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '';
       const field = (key) =>
         front.match(new RegExp(`^${key}:\\s*['"]?([^'"\\n]+)['"]?`, 'm'))?.[1];
-      if (field('type') !== 'project' || field('draft') === 'true') return [];
+      if (field('type') !== 'project') return [];
       return [{ id: d.name, title: field('title'), color: field('color') }];
     });
 }
