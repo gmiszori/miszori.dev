@@ -43,7 +43,9 @@ a {
 
   /* Layout */
   --container-max: 1280px;
-  --prose-max: 760px;
+  --prose-max: 880px;
+  /* Side padding of the page: grows from phones to large monitors */
+  --page-pad: clamp(20px, 4vw, 64px);
   /* As tall as the two-line hero name, which scales with the viewport */
   --photo-size: clamp(96px, 16vw, 240px);
 
@@ -61,9 +63,9 @@ a {
   --text-muted: #454545;
   --text-sub: #6b6b6b;
   --line: #e4e4e4;
-  --line-strong: #c8c8c8;
   --code-bg: #0d1117;
   --sheet-ring: none;
+  --photo-bg: #ececec;
 
   /* Project colours: fill, ink (name, status, link), text (description) */
   --blue: #3d5afe;
@@ -100,9 +102,9 @@ a {
   --text-muted: #c4c4c4;
   --text-sub: #8f8f8f;
   --line: #262626;
-  --line-strong: #3a3a3a;
   --code-bg: #0d1117;
   --sheet-ring: 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --photo-bg: transparent;
 
   /* Deep tint as the fill, the bright version as the ink */
   --blue: #101a52;
@@ -134,15 +136,16 @@ a {
 /* --------------------------------------------------------------------------
    3. Shared Layout & Elements
    -------------------------------------------------------------------------- */
+/* The centred content column; the header and footer span the full width */
 .container {
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: 28px 40px 40px;
+  padding: 0 var(--page-pad) 40px;
 }
 
 @media (max-width: 760px) {
   .container {
-    padding: 24px 20px 32px;
+    padding-bottom: 32px;
   }
 }
 
@@ -161,6 +164,24 @@ a {
 :focus-visible {
   outline: 2px solid var(--text);
   outline-offset: 4px;
+}
+
+/* Hidden until a keyboard user tabs to it */
+.skip-link {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 10;
+  padding: 10px 16px;
+  border-radius: var(--radius-round);
+  background: var(--text);
+  color: var(--bg);
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
 }
 
 .section-head {

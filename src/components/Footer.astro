@@ -2,10 +2,11 @@
 const currentYear = new Date().getFullYear();
 ---
 
-<footer class="container">
+<footer>
   <p>
     © {currentYear} Gergő Miszori ·{' '}
-    <a href="/privacy/" class="tlink">Privacy</a>
+    <a href="/privacy/" class="tlink">Privacy policy</a> ·{' '}
+    <a href="/security/" class="tlink">Security policy</a>
   </p>
 </footer>
 
@@ -13,9 +14,15 @@ const currentYear = new Date().getFullYear();
   footer {
     width: 100%;
     margin-top: auto;
-    padding-top: 0;
+    padding: 0 var(--page-pad) 40px;
     font-size: 14px;
     text-align: center;
     color: var(--text-sub);
+  }
+
+  @media (max-width: 760px) {
+    footer {
+      padding-bottom: 32px;
+    }
   }
 </style>

@@ -32,6 +32,9 @@
     const next = current === 'dark' ? 'light' : 'dark';
     const apply = () => {
       document.documentElement.setAttribute('data-theme', next);
+      document
+        .querySelector('meta[name="theme-color"]')
+        ?.setAttribute('content', next === 'dark' ? '#000000' : '#ffffff');
       syncPressed(next);
     };
     // Cross-fade where supported, so text and background change together

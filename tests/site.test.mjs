@@ -70,6 +70,7 @@ for (const [saved, dark, expected, blocked] of [
 ]) {
   test(`theme initialization: saved=${saved}, dark=${dark}, blocked=${blocked}`, () => {
     let actual;
+    let bar;
     runInNewContext(readOutput('theme-init.js'), {
       localStorage: {
         getItem() {
@@ -85,9 +86,16 @@ for (const [saved, dark, expected, blocked] of [
             actual = value;
           },
         },
+        querySelector: () => ({
+          setAttribute(name, value) {
+            assert.equal(name, 'content');
+            bar = value;
+          },
+        }),
       },
     });
     assert.equal(actual, expected);
+    assert.equal(bar, expected === 'dark' ? '#000000' : '#ffffff');
   });
 }
 
@@ -101,6 +109,7 @@ for (const blocked of [false, true]) {
     let saved;
     let click;
     let pressed;
+    let bar;
     runInNewContext(readOutput(bundle.slice(1)), {
       document: {
         getElementById: () => ({
@@ -118,6 +127,11 @@ for (const blocked of [false, true]) {
             theme = value;
           },
         },
+        querySelector: () => ({
+          setAttribute: (_, value) => {
+            bar = value;
+          },
+        }),
       },
       localStorage: {
         setItem(_, value) {
@@ -130,10 +144,12 @@ for (const blocked of [false, true]) {
     click();
     assert.equal(theme, 'light');
     assert.equal(pressed, 'false');
+    assert.equal(bar, '#ffffff');
     if (!blocked) assert.equal(saved, 'light');
     click();
     assert.equal(theme, 'dark');
     assert.equal(pressed, 'true');
+    assert.equal(bar, '#000000');
   });
 }
 
@@ -157,9 +173,10 @@ test('404 page is not indexed or listed in the sitemap', () => {
   assert.ok(!readOutput('sitemap-0.xml').includes('404'));
 });
 
-test('every page links to the privacy policy, which links to its German version', () => {
+test('every page links to both policies, and the privacy policy to its German version', () => {
   for (const [path] of pages) {
     assert.ok(readOutput(path).includes('href="/privacy/"'), path);
+    assert.ok(readOutput(path).includes('href="/security/"'), path);
   }
   assert.ok(readOutput('privacy/index.html').includes('href="/datenschutz/"'));
   assert.ok(
@@ -220,4 +237,33 @@ test('project dates are ISO, in UTC, and empty when missing', () => {
     formatProjectDate(new Date('2026-01-01T00:30:00+02:00')),
     '2025-12-31'
   );
+});
+
+test('notes are marked as articles; other pages as the website', () => {
+  const note = readOutput('notes/my-investing-strategy/index.html');
+  assert.ok(note.includes('<meta property="og:type" content="article"'));
+  assert.ok(note.includes('<meta property="article:published_time" content="2026-09-06'));
+  const ld = JSON.parse(
+    note.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]
+  );
+  const post = ld['@graph'].find((n) => n['@type'] === 'BlogPosting');
+  assert.equal(post.headline, 'My Investment Strategy');
+  assert.equal(post.datePublished.slice(0, 10), '2026-09-06');
+  const home = readOutput('index.html');
+  assert.ok(home.includes('<meta property="og:type" content="website"'));
+  assert.ok(!home.includes('BlogPosting'));
+});
+
+test('every page has a skip link to <main>, with the header outside it', () => {
+  for (const [path] of pages) {
+    const html = readOutput(path);
+    assert.ok(html.includes('href="#content"'), path);
+    assert.match(html, /<main id="content"/, path);
+    if (html.includes('<header class="site-header')) {
+      assert.ok(
+        html.indexOf('<header class="site-header') < html.indexOf('<main'),
+        path
+      );
+    }
+  }
 });

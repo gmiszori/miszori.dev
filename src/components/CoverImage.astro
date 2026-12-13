@@ -6,10 +6,9 @@ interface Props {
   cover: ImageMetadata;
   coverLight?: ImageMetadata;
   width: number;
-  class?: string;
 }
 
-const { cover, coverLight, width, class: className } = Astro.props;
+const { cover, coverLight, width } = Astro.props;
 ---
 
 {
@@ -19,16 +18,16 @@ const { cover, coverLight, width, class: className } = Astro.props;
         src={cover}
         alt=""
         width={width}
-        class:list={[className, 'theme-dark-only']}
+        class="theme-dark-only"
       />
       <Image
         src={coverLight}
         alt=""
         width={width}
-        class:list={[className, 'theme-light-only']}
+        class="theme-light-only"
       />
     </>
   ) : (
-    <Image src={cover} alt="" width={width} class={className} />
+    <Image src={cover} alt="" width={width} />
   )
 }

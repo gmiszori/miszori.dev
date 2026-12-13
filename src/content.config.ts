@@ -3,7 +3,7 @@ import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 
 // The brand's project palette; each project picks one (see the style artifact)
-export const projectColors = [
+const projectColors = [
   'blue',
   'orange',
   'violet',
@@ -27,7 +27,6 @@ const projects = defineCollection({
         tags: z.array(z.string()).default([]),
         type: z.enum(['note', 'project']).default('note'),
         url: z.string().url().optional(),
-        repo: z.string().url().optional(),
         status: z.enum(['Live', 'Preview', 'In progress', 'Archived']).optional(),
         featured: z.boolean().default(false),
         color: z.enum(projectColors).optional(),

@@ -18,20 +18,21 @@ const notes = entries.filter((p) => p.data.type === 'note');
   title="Gergő Miszori"
   description="The website of Gergő Miszori, a Computer Science student at ETH Zürich: projects, notes and contact."
 >
+  <SiteHeader slot="header" home />
   <div class="container">
-    <SiteHeader home />
-
     <section class="hero" aria-label="Introduction">
       <div class="hero-id">
-        <Image
-          src={gergooImg}
-          alt="Gergő Miszori"
-          width={480}
-          height={480}
-          quality={90}
-          loading="eager"
-          class="hero-photo"
-        />
+        <span class="hero-photo-frame">
+          <Image
+            src={gergooImg}
+            alt="Gergő Miszori"
+            width={480}
+            height={480}
+            quality={90}
+            loading="eager"
+            class="hero-photo"
+          />
+        </span>
         <h1 class="hero-name">Gergő<br />Miszori</h1>
       </div>
       <p class="hero-lede">Computer Science at ETH Zürich.</p>
@@ -140,11 +141,29 @@ const notes = entries.filter((p) => p.data.type === 'note');
     margin-bottom: 32px;
   }
 
-  .hero :global(.hero-photo) {
+  /* The photo's white background would vanish into the light page, so it
+     sits on a grey circle and multiplies onto it: white turns grey, the
+     rest barely changes */
+  .hero-photo-frame {
+    display: block;
+    flex: none;
     width: var(--photo-size);
     height: var(--photo-size);
     border-radius: var(--radius-round);
+    overflow: hidden;
+    background: var(--photo-bg);
+    isolation: isolate;
+  }
+
+  .hero :global(.hero-photo) {
+    display: block;
+    width: 100%;
+    height: 100%;
     object-fit: cover;
+  }
+
+  :global([data-theme='light']) .hero :global(.hero-photo) {
+    mix-blend-mode: multiply;
   }
 
   .hero-name {
@@ -265,12 +284,12 @@ const notes = entries.filter((p) => p.data.type === 'note');
       grid-auto-flow: column;
       grid-auto-columns: 85%;
       gap: 12px;
-      margin-inline: -20px;
-      padding-inline: 20px;
+      margin-inline: calc(-1 * var(--page-pad));
+      padding-inline: var(--page-pad);
       overflow-x: auto;
       overscroll-behavior-x: contain;
       scroll-snap-type: x mandatory;
-      scroll-padding-inline: 20px;
+      scroll-padding-inline: var(--page-pad);
       scrollbar-width: none;
     }
 

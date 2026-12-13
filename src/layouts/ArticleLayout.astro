@@ -12,19 +12,21 @@ interface Props {
   current?: 'projects' | 'notes' | 'about';
   // Small link above the title: back to the list, or the other language
   link?: { href: string; label: string; lang?: 'en' | 'de' };
+  // Notes are articles: their date and tags go into the page's metadata
+  article?: { published?: Date; tags?: string[] };
 }
 
-const { title, description, lang, current, link } = Astro.props;
+const { title, description, lang, current, link, article } = Astro.props;
 ---
 
 <BaseLayout
   title={`${title} — Gergő Miszori`}
   description={description}
   lang={lang}
+  article={article && { headline: title, ...article }}
 >
+  <SiteHeader slot="header" current={current} />
   <div class="container">
-    <SiteHeader current={current} />
-
     <article class="article">
       {link && (
         <a href={link.href} class="tlink top-link" lang={link.lang}>

@@ -13,4 +13,8 @@
         ? 'dark'
         : 'light';
   document.documentElement.setAttribute('data-theme', theme);
+  // The browser bar matches the page background (--bg in theme.css)
+  document
+    .querySelector('meta[name="theme-color"]')
+    ?.setAttribute('content', theme === 'dark' ? '#000000' : '#ffffff');
 })();

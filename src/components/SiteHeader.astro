@@ -44,6 +44,7 @@ const links = [
     justify-content: space-between;
     align-items: center;
     margin-bottom: 72px;
+    padding: 28px var(--page-pad) 0;
   }
 
   .site-header.home {
@@ -74,6 +75,10 @@ const links = [
   }
 
   @media (max-width: 760px) {
+    .site-header {
+      padding-top: 24px;
+    }
+
     .nav-link {
       display: none;
     }

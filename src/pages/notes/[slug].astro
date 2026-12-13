@@ -23,6 +23,7 @@ const { Content } = await render(entry);
   description={desc}
   current="notes"
   link={{ href: '/#notes', label: '← Notes' }}
+  article={{ published: date, tags }}
 >
   {(date || tags.length > 0) && (
     <div slot="before-title" class="meta">
