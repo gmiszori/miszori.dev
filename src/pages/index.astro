@@ -63,11 +63,13 @@ const notes = entries.filter((p) => p.data.type === 'note');
               {projects.length} {projects.length === 1 ? 'project' : 'projects'}
             </span>
           </div>
-          <div class="sheets" style={`--n: ${projects.length}`}>
-            {projects.map((p, i) => (
-              <ProjectSheet entry={p} index={i} />
+          <ul class="sheets">
+            {projects.map((p) => (
+              <li>
+                <ProjectSheet entry={p} />
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
       )
     }
@@ -118,8 +120,6 @@ const notes = entries.filter((p) => p.data.type === 'note');
           <dd>Computer Science 100% (2025), Mathematics 98% (2026)</dd>
           <dt>languages</dt>
           <dd>Hungarian, English C1, German C1</dd>
-          <dt>into</dt>
-          <dd>Security, cryptography, web, AI</dd>
         </dl>
       </div>
     </section>
@@ -179,13 +179,10 @@ const notes = entries.filter((p) => p.data.type === 'note');
   }
 
   .sheets {
-    /* Equal rows: on phones the sheets take their height from the text,
-       and sheets of different heights would let go of the stack one by one */
     display: grid;
-    grid-auto-rows: 1fr;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
     gap: 20px;
-    /* Room for the first sheet's negative top margin */
-    padding-top: calc(var(--n, 1) * 14px);
+    list-style: none;
   }
 
   /* Notes */
@@ -259,6 +256,30 @@ const notes = entries.filter((p) => p.data.type === 'note');
   @media (max-width: 760px) {
     .hero-id {
       gap: 16px 20px;
+    }
+
+    /* A row of cards to swipe through. It runs to the screen edges, and
+       each card is narrower than the screen so the next one peeks in */
+    .sheets {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: 85%;
+      gap: 12px;
+      margin-inline: -20px;
+      padding-inline: 20px;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 20px;
+      scrollbar-width: none;
+    }
+
+    .sheets::-webkit-scrollbar {
+      display: none;
+    }
+
+    .sheets > li {
+      scroll-snap-align: start;
     }
 
     .about {

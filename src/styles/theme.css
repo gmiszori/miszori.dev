@@ -44,7 +44,6 @@ a {
   /* Layout */
   --container-max: 1280px;
   --prose-max: 760px;
-  --sheet-height: 320px;
   /* As tall as the two-line hero name, which scales with the viewport */
   --photo-size: clamp(96px, 16vw, 240px);
 

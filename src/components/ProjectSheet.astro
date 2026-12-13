@@ -4,11 +4,9 @@ import { hasWriteup, shortName, type Entry } from '../utils/projects';
 
 interface Props {
   entry: Entry;
-  // Position in the stack: each sheet sticks 14px lower than the one before
-  index: number;
 }
 
-const { entry, index } = Astro.props;
+const { entry } = Astro.props;
 const { url, color, status, desc, cover, coverLight } = entry.data;
 const name = shortName(entry);
 // Open the live project when there is one, otherwise the write-up
@@ -19,25 +17,22 @@ const external = Boolean(url);
 <a
   href={href}
   class:list={['sheet', `sheet--${color}`]}
-  style={`--i: ${index}`}
   {...external && { target: '_blank', rel: 'noopener noreferrer' }}
 >
-  <div class="sheet-in">
-    <div class="sheet-text">
-      <div class="sheet-title-row">
-        <h3 class="sheet-title">{name}</h3>
-        {status && <span class="sheet-status">{status.toLowerCase()}</span>}
+  {
+    cover && (
+      <div class="sheet-pic">
+        <CoverImage cover={cover} coverLight={coverLight} width={800} />
       </div>
-      {desc && <p class="sheet-desc">{desc}</p>}
-      <span class="sheet-cta">Open {name}{external ? ' ↗' : ' →'}</span>
+    )
+  }
+  <div class="sheet-text">
+    <div class="sheet-title-row">
+      <h3 class="sheet-title">{name}</h3>
+      {status && <span class="sheet-status">{status.toLowerCase()}</span>}
     </div>
-    {
-      cover && (
-        <div class="sheet-pic">
-          <CoverImage cover={cover} coverLight={coverLight} width={640} />
-        </div>
-      )
-    }
+    {desc && <p class="sheet-desc">{desc}</p>}
+    <span class="sheet-cta">Open {name}{external ? ' ↗' : ' →'}</span>
   </div>
 </a>
 
@@ -46,19 +41,11 @@ const external = Boolean(url);
     --fill: var(--blue);
     --ink: var(--blue-ink);
     --body: var(--blue-text);
-    /* Sheets still to come below this one */
-    --after: calc(var(--n, 1) - 1 - var(--i, 0));
-    position: sticky;
-    top: calc(24px + var(--i, 0) * 14px);
-    /* Pad each sheet's bottom so the whole stack lets go at the same
-       moment, instead of the last sheet sliding over the ones above */
-    margin-bottom: calc(var(--after) * 14px);
-    /* Take the padding back at the top, so the gaps stay even and every
-       sheet's margins add up to the same, which keeps the rows equal */
-    margin-top: calc((var(--after) + 1) * -14px);
-    display: block;
-    height: var(--sheet-height);
-    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    height: 100%;
+    padding: 16px 16px 22px;
     border-radius: var(--radius-sheet);
     background: var(--fill);
     color: var(--body);
@@ -101,57 +88,8 @@ const external = Boolean(url);
     --body: var(--pink-text);
   }
 
-  .sheet-in {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
-    gap: 32px;
-    height: 100%;
-  }
-
-  .sheet-text {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .sheet-title-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px;
-    align-items: baseline;
-    color: var(--ink);
-  }
-
-  .sheet-title {
-    font-size: clamp(2.2rem, 5vw, 3.6rem);
-    font-weight: 700;
-    letter-spacing: -0.05em;
-    line-height: 0.95;
-  }
-
-  .sheet-status {
-    font-family: var(--font-mono);
-    font-size: 13px;
-  }
-
-  .sheet-desc {
-    font-size: 1.05rem;
-    line-height: 1.5;
-    max-width: 30em;
-  }
-
-  .sheet-cta {
-    margin-top: auto;
-    font-weight: 600;
-    color: var(--ink);
-  }
-
-  .sheet:hover .sheet-cta {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
-
   .sheet-pic {
+    aspect-ratio: 16 / 9;
     border-radius: var(--radius-picture);
     overflow: hidden;
   }
@@ -163,18 +101,47 @@ const external = Boolean(url);
     object-fit: cover;
   }
 
-  @media (max-width: 760px) {
-    .sheet {
-      height: auto;
-      min-height: 220px;
-    }
+  .sheet-text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+    padding: 0 8px;
+  }
 
-    .sheet-in {
-      grid-template-columns: minmax(0, 1fr);
-    }
+  .sheet-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: baseline;
+    color: var(--ink);
+  }
 
-    .sheet-pic {
-      display: none;
-    }
+  .sheet-title {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    line-height: 1;
+  }
+
+  .sheet-status {
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+
+  .sheet-desc {
+    margin-bottom: 8px;
+    line-height: 1.5;
+  }
+
+  .sheet-cta {
+    margin-top: auto;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .sheet:hover .sheet-cta {
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 </style>
