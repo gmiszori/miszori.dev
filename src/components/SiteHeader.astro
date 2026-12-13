@@ -6,9 +6,12 @@ interface Props {
   current?: 'projects' | 'notes' | 'about';
   // The home page shows only the theme switch: the hero already carries the name
   home?: boolean;
+  // Long pages: the header sticks to the top and slides out and back in with
+  // the scroll (the script is in ArticleLayout)
+  autoHide?: boolean;
 }
 
-const { current, home = false } = Astro.props;
+const { current, home = false, autoHide = false } = Astro.props;
 const links = [
   { id: 'projects', label: 'Projects' },
   { id: 'notes', label: 'Notes' },
@@ -16,7 +19,7 @@ const links = [
 ] as const;
 ---
 
-<header class:list={['site-header', { home }]}>
+<header class:list={['site-header', { home, 'auto-hide': autoHide }]}>
   {!home && <a href="/" class="header-name">Gergő Miszori</a>}
   {
     home ? (
@@ -45,6 +48,28 @@ const links = [
     align-items: center;
     margin-bottom: 72px;
     padding: 28px var(--page-pad) 0;
+  }
+
+  /* Same 72px gap below as the static header, split into padding and margin
+     so the bar has room around its content while it sticks */
+  .site-header.auto-hide {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    margin-bottom: 56px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid transparent;
+    background-color: var(--bg);
+    transition: border-color 0.25s ease;
+  }
+
+  .site-header.auto-hide.is-scrolled {
+    border-bottom-color: var(--line);
+  }
+
+  /* Stays visible while a keyboard user is inside it */
+  .site-header.auto-hide:focus-within {
+    transform: none !important;
   }
 
   .site-header.home {

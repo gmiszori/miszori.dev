@@ -22,7 +22,7 @@ const { Content } = await render(entry);
   title={title}
   description={desc}
   current="notes"
-  link={{ href: '/#notes', label: '← Notes' }}
+  back={{ href: '/#notes', label: '← All notes' }}
   article={{ published: date, tags }}
 >
   {(date || tags.length > 0) && (

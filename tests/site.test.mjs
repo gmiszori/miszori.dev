@@ -267,3 +267,11 @@ test('every page has a skip link to <main>, with the header outside it', () => {
     }
   }
 });
+
+test('notes link back to the list at the end, under a header that slides away on scroll', () => {
+  const note = readOutput('notes/my-investing-strategy/index.html');
+  assert.equal([...note.matchAll(/href="\/#notes" class="tlink/g)].length, 1);
+  assert.match(note, /<footer class="article-end"[^>]*><a href="\/#notes"/);
+  assert.match(note, /<header class="site-header auto-hide/);
+  assert.doesNotMatch(readOutput('index.html'), /auto-hide/);
+});

@@ -12,11 +12,13 @@ interface Props {
   current?: 'projects' | 'notes' | 'about';
   // Small link above the title: back to the list, or the other language
   link?: { href: string; label: string; lang?: 'en' | 'de' };
+  // Link after the content, so readers who finish don't scroll back up
+  back?: { href: string; label: string };
   // Notes are articles: their date and tags go into the page's metadata
   article?: { published?: Date; tags?: string[] };
 }
 
-const { title, description, lang, current, link, article } = Astro.props;
+const { title, description, lang, current, link, back, article } = Astro.props;
 ---
 
 <BaseLayout
@@ -25,7 +27,7 @@ const { title, description, lang, current, link, article } = Astro.props;
   lang={lang}
   article={article && { headline: title, ...article }}
 >
-  <SiteHeader slot="header" current={current} />
+  <SiteHeader slot="header" current={current} autoHide />
   <div class="container">
     <article class="article">
       {link && (
@@ -41,14 +43,62 @@ const { title, description, lang, current, link, article } = Astro.props;
       <div class="prose">
         <slot />
       </div>
+      {back && (
+        <footer class="article-end">
+          <a href={back.href} class="tlink">
+            {back.label}
+          </a>
+        </footer>
+      )}
     </article>
   </div>
 </BaseLayout>
+
+<script>
+  // The header (SiteHeader with autoHide) moves with the scroll: it slides out
+  // as the page scrolls down and back in, just as far, as it scrolls up.
+  const header = document.querySelector<HTMLElement>('.site-header');
+  if (header) {
+    // iOS reports negative values while bouncing at the top
+    const scrollTop = () => Math.max(scrollY, 0);
+    let lastY = scrollTop();
+    let offset = 0;
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const y = scrollTop();
+      offset = Math.min(
+        0,
+        Math.max(-header.offsetHeight, offset - (y - lastY))
+      );
+      if (y === 0) offset = 0;
+      lastY = y;
+      header.style.transform = `translateY(${offset}px)`;
+      header.classList.toggle('is-scrolled', y > 0);
+    };
+    addEventListener(
+      'scroll',
+      () => {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(update);
+      },
+      { passive: true }
+    );
+  }
+</script>
 
 <style>
   .article {
     max-width: var(--prose-max);
     margin: 0 auto 120px;
+  }
+
+  .article-end {
+    margin-top: 64px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+    font-size: 15px;
   }
 
   .top-link {
