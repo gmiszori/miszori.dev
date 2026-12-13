@@ -55,27 +55,56 @@ const { title, description, lang, current, link, back, article } = Astro.props;
 </BaseLayout>
 
 <script>
-  // The header (SiteHeader with autoHide) moves with the scroll: it slides out
-  // as the page scrolls down and back in, just as far, as it scrolls up.
+  // The header (SiteHeader with autoHide) scrolls away with the page like any
+  // other content. Scrolling back up slides it in, pinned to the top, and
+  // scrolling down again slides it out. The script only picks the direction:
+  // the slides are CSS animations, so they stay smooth on iOS, where the page
+  // scrolls on its own thread and scroll-driven JavaScript lags behind.
   const header = document.querySelector<HTMLElement>('.site-header');
   if (header) {
-    // iOS reports negative values while bouncing at the top
-    const scrollTop = () => Math.max(scrollY, 0);
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    // Ignore the bounce past either end of the page on iOS
+    const scrollTop = () =>
+      Math.min(
+        Math.max(scrollY, 0),
+        document.documentElement.scrollHeight - innerHeight
+      );
+    const unpin = () => header.classList.remove('is-shown', 'is-hiding');
     let lastY = scrollTop();
-    let offset = 0;
     let queued = false;
+
     const update = () => {
       queued = false;
       const y = scrollTop();
-      offset = Math.min(
-        0,
-        Math.max(-header.offsetHeight, offset - (y - lastY))
-      );
-      if (y === 0) offset = 0;
+      // Back at the top the header sits in its own place again
+      if (y <= 0) {
+        unpin();
+        lastY = 0;
+        return;
+      }
+      // Ignore tiny movements so the header doesn't flicker
+      if (Math.abs(y - lastY) < 8) return;
+      const up = y < lastY;
       lastY = y;
-      header.style.transform = `translateY(${offset}px)`;
-      header.classList.toggle('is-scrolled', y > 0);
+      // Until the page scrolls past it, the header is in view on its own
+      if (y <= header.offsetHeight) return;
+
+      const { classList } = header;
+      const shown = classList.contains('is-shown');
+      const hiding = classList.contains('is-hiding');
+      if (up && (!shown || hiding)) {
+        classList.remove('is-hiding');
+        classList.add('is-shown');
+      } else if (!up && shown && !hiding) {
+        // Reduced motion turns animations off, so animationend never comes
+        if (reduceMotion.matches) unpin();
+        else classList.add('is-hiding');
+      }
     };
+
+    header.addEventListener('animationend', () => {
+      if (header.classList.contains('is-hiding')) unpin();
+    });
     addEventListener(
       'scroll',
       () => {

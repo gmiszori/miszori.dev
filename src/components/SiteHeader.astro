@@ -6,8 +6,8 @@ interface Props {
   current?: 'projects' | 'notes' | 'about';
   // The home page shows only the theme switch: the hero already carries the name
   home?: boolean;
-  // Long pages: the header sticks to the top and slides out and back in with
-  // the scroll (the script is in ArticleLayout)
+  // Long pages: the header scrolls away, slides back in pinned to the top on
+  // scroll up and out again on scroll down (the script is in ArticleLayout)
   autoHide?: boolean;
 }
 
@@ -51,25 +51,38 @@ const links = [
   }
 
   /* Same 72px gap below as the static header, split into padding and margin
-     so the bar has room around its content while it sticks */
+     so the bar has room around its content while it is pinned */
   .site-header.auto-hide {
-    position: sticky;
-    top: 0;
+    position: relative;
     z-index: 5;
     margin-bottom: 56px;
     padding-bottom: 16px;
     border-bottom: 1px solid transparent;
     background-color: var(--bg);
-    transition: border-color 0.25s ease;
   }
 
-  .site-header.auto-hide.is-scrolled {
+  /* Sticky keeps the header's place in the page, so nothing below it moves */
+  .site-header.auto-hide.is-shown {
+    position: sticky;
+    top: 0;
     border-bottom-color: var(--line);
+    animation: header-in 0.25s ease;
   }
 
-  /* Stays visible while a keyboard user is inside it */
-  .site-header.auto-hide:focus-within {
-    transform: none !important;
+  .site-header.auto-hide.is-hiding {
+    animation: header-out 0.25s ease forwards;
+  }
+
+  @keyframes header-in {
+    from {
+      transform: translateY(-100%);
+    }
+  }
+
+  @keyframes header-out {
+    to {
+      transform: translateY(-100%);
+    }
   }
 
   .site-header.home {
