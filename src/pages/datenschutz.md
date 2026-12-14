@@ -3,7 +3,7 @@ layout: ../layouts/LegalLayout.astro
 title: Datenschutzerklärung
 description: Wie miszori.dev, Mensaplan Zürich, amőba und vault mit Personendaten umgehen.
 lang: de
-updated: Stand 9. November 2026
+updated: Stand 14. Dezember 2026
 other:
   href: /privacy/
   lang: en
@@ -12,7 +12,7 @@ other:
 
 Diese Erklärung gilt für meine Website [miszori.dev](https://miszori.dev) und meine Apps [Mensaplan Zürich](https://mensa.miszori.dev), [amőba](https://amoeba.miszori.dev) und [vault](https://vault.miszori.dev). Es sind private, nicht kommerzielle Projekte. Ich halte mich an das Schweizer Datenschutzgesetz (DSG) und, soweit sie anwendbar ist, an die EU-Datenschutz-Grundverordnung (DSGVO).
 
-Kurz gesagt: Es gibt keine Konten für Besucherinnen und Besucher, keine Werbung und keine Tracking-Cookies, und ich verkaufe oder teile Ihre Daten nicht. Ihre Einstellungen bleiben in Ihrem Browser. Ausser den Abrufprotokollen von vault schreiben meine Server nichts über Sie auf die Festplatte.
+Kurz gesagt: Es gibt keine Konten für Besucherinnen und Besucher, keine Werbung und keine Tracking-Cookies, und ich verkaufe oder teile Ihre Daten nicht. Ihre Einstellungen bleiben in Ihrem Browser. Nur Mensaplan Zürich sendet täglich eine kurze Übersicht, welche Funktionen genutzt werden, ohne Kennung, und Sie können sie ausschalten ([Details](#mensaplan-statistics)). Ausser den Abrufprotokollen von vault schreiben meine Server nichts über Sie auf die Festplatte.
 
 ## Verantwortlicher
 
@@ -41,10 +41,41 @@ Ein gemeinsamer Proxy vor den Apps protokolliert Verbindungen. Weil der ganze Ve
 
 ## Mensaplan Zürich
 
-- **Server-Log.** Der Webserver protokolliert jede Anfrage mit der Uhrzeit, der Seite, dem Ergebnis und der Dauer, damit ich die App betreiben und Fehler oder Angriffe finden kann. Ihre IP-Adresse, Ihren Browser, die Seite, von der Sie kommen, und andere Angaben zu Ihnen protokolliert er nicht.
-- **Einstellungen und Favoriten** (Standorte, Ernährung, Allergene, Budget, Sprache, markierte Mensen und Gerichte) werden nur in Ihrem Browser (Local Storage) gespeichert und nie an den Server gesendet.
-- **Standort.** Wenn Sie die Mensen nach Entfernung sortieren, fragt Ihr Browser nach Ihrem Standort. Er wird nur in Ihrem Browser zur Berechnung der Entfernungen genutzt und nie gesendet oder gespeichert.
-- **Offline-Menüs.** Die App speichert die Menüs aller angebotenen Tage mit ihren Fotos in Ihrem Browser, damit sie offline funktioniert. Sie enthalten keine Personendaten.
+- **Anfragen und Server-Log.** Anfragen laufen über Cloudflare, wie oben beschrieben, und dann über den gemeinsamen Proxy, der sie verschlüsselt weiterreicht, ohne sie zu lesen. Der Webserver der App protokolliert pro Anfrage eine Zeile mit der Uhrzeit, der Seite, dem Ergebnis, der Grösse und der Dauer, damit ich die App betreiben und Fehler oder Angriffe finden kann. Ihre IP-Adresse und andere Angaben, die Ihr Browser mitsendet, etwa Ihren Browser oder die Seite, von der Sie kommen, protokolliert er nicht. Ältere Log-Zeilen werden automatisch gelöscht, sobald das Log 30 MB erreicht. Die App selbst liest und speichert nie IP-Adressen, Browserangaben oder Cookies und setzt keine Cookies.
+- **Serverstatistik.** Der Server zählt seine eigene Arbeit pro Minute: Anfragen nach Art der Seite, ihr Ergebnis und ihre Dauer sowie seinen Arbeitsspeicher- und CPU-Verbrauch. Diese Zahlen enthalten nichts über Besucherinnen und Besucher. Sie werden 7 Tage lang pro Minute und 90 Tage lang als Tagessummen aufbewahrt.
+- **Cloudflare Web Analytics.** Die App lädt das Analyse-Skript von Cloudflare von static.cloudflareinsights.com, wie [oben](#cloudflare-web-analytics-miszoridev-und-mensaplan-zürich) beschrieben.
+- **Einstellungen und Favoriten** (Sprache, Darstellung, Preisgruppe, Ernährung, ausgeblendete Allergene, gewählte Standorte, Lieblingsmensen, markierte Gerichte, Budget und Anzeigeoptionen) werden nur in Ihrem Browser gespeichert (Local Storage, unter «mp»). Sie werden nirgendwohin gesendet, ausser der kurzen Übersicht in der [anonymen Statistik](#mensaplan-statistics) unten.
+- **Standort.** Wenn Sie «Mensen nach Entfernung sortieren» einschalten, fragt Ihr Browser nach Ihrem Standort. Die App nutzt ihn nur im Arbeitsspeicher Ihres Browsers, um die Mensen zu sortieren, und speichert oder sendet ihn nie.
+- **Offline-Nutzung.** Die App speichert die Menüs aller angebotenen Tage, ihre Fotos und ihre eigenen Dateien in Ihrem Browser (Cache Storage, unter «mp-pages», «mp-photos» und «mp-static-…»), damit sie offline funktioniert. Sie enthalten keine Personendaten und werden nirgendwohin gesendet.
+
+<h3 id="mensaplan-statistics">Anonyme Statistik</h3>
+
+Mensaplan ist für Studierende gemacht. Um zu sehen, welche Funktionen genutzt werden und was ich verbessern kann, sendet mir die App einmal am Tag einen kurzen Bericht. Er enthält keine Kennung, und der Server behält nur zusammengezählte Tagessummen. Wenn Sie die Statistik eingeschaltet lassen, helfen Sie dem Projekt. Sie können sie jederzeit ausschalten.
+
+**Wann.** Höchstens einmal am Tag pro Browser, beim ersten Besuch des Tages (Zürcher Zeit).
+
+**Was gesendet wird.** Diese Antworten und sonst nichts:
+
+- ob Sie Mensaplan vom Home-Bildschirm aus geöffnet haben (ja oder nein)
+- Ihre Sprache (Englisch oder Deutsch)
+- Ihre Darstellung (System, hell oder dunkel)
+- Ihre Preisgruppe (Studierende, Mitarbeitende oder Externe)
+- Ihr Ernährungsfilter (alle, vegetarisch oder vegan)
+- für jede dieser Optionen nur, ob sie eingeschaltet ist (ja oder nein): Allergene ausblenden, nur einige Standorte, nach Entfernung sortieren, nur jetzt geöffnete Mensen, ein Budgetlimit, die Suchleiste, ausgeklappte Gerichte, Fusszeile entfernt
+- wie viele Mensen und wie viele Gerichte Sie markiert haben, in Bereichen: 0, 1, 2, 3–5, 6–10 oder 11 und mehr
+- die Versionsnummer des Berichtsformats
+
+**Was nie gesendet wird.** Welche Allergene, Standorte, Mensen oder Gerichte Sie gewählt haben oder wie hoch Ihr Budget ist. Keine ID, kein Cookie und kein Fingerprint. Nicht Ihr Standort.
+
+**Was der Server damit macht.** Jede Antwort wird einzeln zu den Summen dieses Tages gezählt, zum Beispiel «vegetarisch: eins mehr». Die Antworten werden nie zusammen gespeichert oder miteinander verknüpft, sodass sich niemandes Antworten wieder zusammensetzen lassen. Der Server zählt ausserdem, ebenfalls einzeln, das 10-Minuten-Fenster (Zürcher Zeit), in dem der Bericht ankam. Sonst wird nichts über die Anfrage aufbewahrt: keine IP-Adresse und keine anderen Angaben, die Ihr Browser mitsendet. Wie jede Anfrage läuft der Bericht über Cloudflare, das Ihre IP-Adresse sieht, wie [oben](#cloudflare-alle-websites) beschrieben.
+
+**Wie lange.** Die Tagessummen werden 90 Tage lang aufbewahrt und dann gelöscht.
+
+**Wie Sie ablehnen.** Schalten Sie «Anonyme Statistik» in den Einstellungen der App aus. Sie ist standardmässig eingeschaltet. Das Ausschalten wirkt sofort: Aus diesem Browser werden keine Berichte mehr gesendet. Ein bereits gesendeter Bericht bleibt in den Summen dieses Tages, weil nichts ihn mit Ihnen verbindet; ich kann ihn deshalb weder finden noch löschen. Es wird auch kein Bericht gesendet, wenn Ihr Browser Global Privacy Control oder Do Not Track sendet, wenn Sie offline sind oder wenn Ihr Browser keine Daten speichern kann.
+
+**In Ihrem Browser.** Die App speichert das Datum ihres letzten Berichts im Local Storage (unter «mp-stats»), nur damit sie den Bericht nicht zweimal am selben Tag sendet. Dieses Datum wird nirgendwohin gesendet.
+
+**Rechtsgrundlage.** Mein berechtigtes Interesse zu wissen, welche Funktionen genutzt werden, damit ich Mensaplan verbessern kann (Art. 6 Abs. 1 lit. f DSGVO). Sie können jederzeit widersprechen, einfach indem Sie die Einstellung ausschalten; nach dem DSG darf ich Ihre Daten nicht gegen Ihren ausdrücklichen Widerspruch bearbeiten (Art. 30 Abs. 2 lit. b DSG). Für das Speichern des Datums in Ihrem Browser verlangt das Schweizer Recht, dass Sie darüber und über den Zweck informiert werden und es ablehnen können (Art. 45c Fernmeldegesetz, FMG): Dieser Abschnitt informiert Sie, und mit der Einstellung können Sie es ablehnen.
 
 ## amőba
 
@@ -72,7 +103,7 @@ Wenn Sie mir schreiben, leitet Cloudflare Email Routing Ihre E-Mail an mein Gmai
 
 ## Cookies und Browserspeicher
 
-Keine dieser Websites setzt Cookies. Mensaplan Zürich, amőba und miszori.dev (für das helle oder dunkle Design) speichern Einstellungen im Local Storage Ihres Browsers, nur damit die Website so funktioniert, wie Sie sie eingestellt haben. Sie können sie jederzeit in den Website-Einstellungen Ihres Browsers löschen.
+Keine dieser Websites setzt Cookies. Mensaplan Zürich, amőba und miszori.dev (für das helle oder dunkle Design) speichern Einstellungen im Local Storage Ihres Browsers, nur damit die Website so funktioniert, wie Sie sie eingestellt haben. Mensaplan Zürich speichert ausserdem das Datum ihres letzten Berichts der [anonymen Statistik](#mensaplan-statistics) und hält Menüs, Fotos und ihre eigenen Dateien in Ihrem Browser bereit, damit sie offline funktioniert, wie [oben](#mensaplan-zürich) beschrieben. Sie können all dies jederzeit in den Website-Einstellungen Ihres Browsers löschen.
 
 ## Wer Daten erhält
 

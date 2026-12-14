@@ -3,7 +3,7 @@ layout: ../layouts/LegalLayout.astro
 title: Privacy policy
 description: How miszori.dev, Mensaplan Zürich, amőba and vault handle personal data.
 lang: en
-updated: Last updated 9 November 2026
+updated: Last updated 14 December 2026
 other:
   href: /datenschutz/
   lang: de
@@ -12,7 +12,7 @@ other:
 
 This policy covers my website [miszori.dev](https://miszori.dev) and my apps [Mensaplan Zürich](https://mensa.miszori.dev), [amőba](https://amoeba.miszori.dev) and [vault](https://vault.miszori.dev). They are personal, non-commercial projects. I follow the Swiss Federal Act on Data Protection (FADP) and, where it applies, the EU General Data Protection Regulation (GDPR).
 
-In short: there are no accounts for visitors, no advertising, no tracking cookies, and I don't sell or share your data. Your settings stay in your browser. Apart from vault's retrieval records, my servers write nothing about you to disk.
+In short: there are no accounts for visitors, no advertising, no tracking cookies, and I don't sell or share your data. Your settings stay in your browser. Only Mensaplan Zürich sends a short daily summary of which features are used, with no identifier, and you can turn it off ([details](#mensaplan-statistics)). Apart from vault's retrieval records, my servers write nothing about you to disk.
 
 ## Who is responsible
 
@@ -41,10 +41,41 @@ A shared proxy in front of the apps logs connections, but because all traffic co
 
 ## Mensaplan Zürich
 
-- **Server log.** The web server logs each request with the time, the page, the result and how long it took, so I can run the app and find errors or attacks. It doesn't log your IP address, your browser, the page you came from or any other detail about you.
-- **Settings and favourites** (campuses, diet, allergens, budget, language, starred canteens and dishes) are stored only in your browser (local storage) and never sent to the server.
-- **Location.** If you sort canteens by distance, your browser asks for your location. It is used only in your browser to work out distances and is never sent or stored.
-- **Offline menus.** The app saves the menus of every day it offers, with their photos, in your browser so it works offline. They contain no personal data.
+- **Requests and server log.** Requests go through Cloudflare, as described above, and then through the shared proxy, which passes them on still encrypted, without reading them. The app's web server logs one line per request with the time, the page, the result, the size and how long it took, so I can run the app and find errors or attacks. It doesn't log your IP address or any other detail your browser sends, such as your browser or the page you came from. Older log lines are deleted automatically once the log reaches 30 MB. The app itself never reads or stores IP addresses, browser details or cookies, and it sets no cookies.
+- **Server statistics.** The server counts its own work per minute: requests by kind of page, their result and how long they took, and its memory and CPU use. These counts contain nothing about visitors. They are kept per minute for 7 days and as daily totals for 90 days.
+- **Cloudflare Web Analytics.** The app loads Cloudflare's analytics script from static.cloudflareinsights.com, as described [above](#cloudflare-web-analytics-miszoridev-and-mensaplan-zürich).
+- **Settings and favourites** (language, theme, price group, diet, hidden allergens, chosen campuses, favourite canteens, starred dishes, budget and display options) are stored only in your browser (local storage, under "mp"). They are not sent anywhere, except for the short summary in the [anonymous statistics](#mensaplan-statistics) below.
+- **Location.** If you turn on "Sort canteens by distance", your browser asks for your location. The app uses it only in your browser's memory to sort the canteens and never stores or sends it.
+- **Offline use.** The app saves the menus of every day it offers, their photos and its own files in your browser (Cache Storage, under "mp-pages", "mp-photos" and "mp-static-…"), so it works offline. They contain no personal data and are not sent anywhere.
+
+<h3 id="mensaplan-statistics">Anonymous statistics</h3>
+
+Mensaplan is made for students. To see which features are used and what to improve, the app sends me a short report once a day. It contains no identifier, and the server keeps only aggregated daily totals. If you leave the statistics on, you help the project. You can turn them off at any time.
+
+**When.** At most once a day per browser, on your first visit of the day (Zurich time).
+
+**What is sent.** These answers, and nothing else:
+
+- whether you opened Mensaplan from your home screen (yes or no)
+- your language (English or German)
+- your theme (system, light or dark)
+- your price group (student, staff or external)
+- your diet filter (all, vegetarian or vegan)
+- for each of these, only whether it is on (yes or no): hiding allergens, only some campuses, sorting by distance, only canteens open now, a budget limit, the search bar, expanded dishes, footer removed
+- how many canteens and how many dishes you have starred, in ranges: 0, 1, 2, 3–5, 6–10 or 11 and more
+- the version number of the report format
+
+**What is never sent.** Which allergens, campuses, canteens or dishes you chose, or how much your budget is. No ID, cookie or fingerprint. Not your location.
+
+**What the server does with it.** Each answer is added on its own to that day's totals, for example "vegetarian: one more". The answers are never stored together or combined with each other, so no one's set of answers can be pieced back together. The server also counts, on its own, the 10-minute slot (Zurich time) in which the report arrived. Nothing else about the request is kept: no IP address and no other detail your browser sends. Like every request, the report goes through Cloudflare, which sees your IP address, as described [above](#cloudflare-all-sites).
+
+**How long.** The daily totals are kept for 90 days, then deleted.
+
+**How to refuse.** Turn off "Anonymous statistics" in the app's settings. It is on by default. Turning it off takes effect at once: no more reports are sent from that browser. A report already sent stays in that day's totals, because nothing links it to you, so I can't find it or delete it. No report is sent either when your browser sends Global Privacy Control or Do Not Track, when you are offline, or when your browser can't store data.
+
+**In your browser.** The app stores the date of its last report in local storage (under "mp-stats"), only so it doesn't send the report twice on the same day. This date is not sent anywhere.
+
+**Legal basis.** My legitimate interest in knowing which features are used, so I can improve Mensaplan (Art. 6(1)(f) GDPR). You can object at any time, simply by turning the setting off; under the FADP, I may not process your data against your express objection (Art. 30(2)(b) FADP). For storing the date in your browser, Swiss law requires that you are told about it and its purpose and can refuse it (Art. 45c of the Telecommunications Act, TCA): this section tells you, and the setting lets you refuse.
 
 ## amőba
 
@@ -72,7 +103,7 @@ When you write to me, Cloudflare Email Routing forwards your email to my Gmail m
 
 ## Cookies and browser storage
 
-None of these sites set cookies. Mensaplan Zürich, amőba and miszori.dev (for the light or dark theme) store settings in your browser's local storage only so the site works as you set it up. You can delete them at any time in your browser's settings for the site.
+None of these sites set cookies. Mensaplan Zürich, amőba and miszori.dev (for the light or dark theme) store settings in your browser's local storage only so the site works as you set it up. Mensaplan Zürich also stores the date of its last [anonymous statistics](#mensaplan-statistics) report, and keeps menus, photos and its own files in your browser so it works offline, as described [above](#mensaplan-zürich). You can delete all of this at any time in your browser's settings for the site.
 
 ## Who receives data
 
