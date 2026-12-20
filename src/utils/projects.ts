@@ -16,7 +16,17 @@ export function hasWriteup(entry: Entry): boolean {
   return Boolean(entry.body?.trim());
 }
 
-// Projects are called by their short name: vault.miszori.dev → vault
+// Projects are called by their short name: vault.miszori.dev → vault,
+// unless the frontmatter sets one (canis.miszori.dev → CANIS)
 export function shortName(entry: Entry): string {
-  return entry.data.title.replace(/\.miszori\.dev$/, '');
+  return entry.data.name ?? entry.data.title.replace(/\.miszori\.dev$/, '');
+}
+
+// Home page order: by `order`, then featured projects first
+export function byProjectOrder(a: Entry, b: Entry): number {
+  const position = (e: Entry) => e.data.order ?? Number.POSITIVE_INFINITY;
+  return (
+    position(a) - position(b) ||
+    Number(b.data.featured) - Number(a.data.featured)
+  );
 }

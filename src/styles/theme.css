@@ -92,6 +92,9 @@ a {
   --pink: #ff5c8a;
   --pink-ink: #111111;
   --pink-text: #111111;
+  --indigo: #5500ff;
+  --indigo-ink: #ffffff;
+  --indigo-text: #ffffff;
 }
 
 [data-theme='dark'] {
@@ -131,6 +134,9 @@ a {
   --pink: #3a0d1c;
   --pink-ink: #ff86a8;
   --pink-text: #f5f5f5;
+  --indigo: #12063a;
+  --indigo-ink: #8a5cff;
+  --indigo-text: #f5f5f5;
 }
 
 /* --------------------------------------------------------------------------

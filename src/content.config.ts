@@ -12,6 +12,7 @@ const projectColors = [
   'lime',
   'yellow',
   'pink',
+  'indigo',
 ] as const;
 
 const projects = defineCollection({
@@ -20,6 +21,8 @@ const projects = defineCollection({
     z
       .object({
         title: z.string(),
+        // Overrides the short name taken from the domain, e.g. to keep its case
+        name: z.string().optional(),
         date: z.coerce.date().optional(),
         desc: z.string().optional(),
         cover: image().optional(),
@@ -29,6 +32,8 @@ const projects = defineCollection({
         url: z.string().url().optional(),
         status: z.enum(['Live', 'Preview', 'In progress', 'Archived']).optional(),
         featured: z.boolean().default(false),
+        // Position on the home page; projects without one come last
+        order: z.number().int().optional(),
         color: z.enum(projectColors).optional(),
       })
       .refine((data) => data.type !== 'project' || data.color, {

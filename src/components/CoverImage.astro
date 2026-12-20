@@ -9,6 +9,10 @@ interface Props {
 }
 
 const { cover, coverLight, width } = Astro.props;
+// A 2x version for high-density screens, only when the source is large
+// enough: Astro won't scale up, and would emit a duplicate instead
+const densities = (image: ImageMetadata) =>
+  image.width >= width * 2 ? [1, 2] : undefined;
 ---
 
 {
@@ -18,16 +22,18 @@ const { cover, coverLight, width } = Astro.props;
         src={cover}
         alt=""
         width={width}
+        densities={densities(cover)}
         class="theme-dark-only"
       />
       <Image
         src={coverLight}
         alt=""
         width={width}
+        densities={densities(coverLight)}
         class="theme-light-only"
       />
     </>
   ) : (
-    <Image src={cover} alt="" width={width} />
+    <Image src={cover} alt="" width={width} densities={densities(cover)} />
   )
 }

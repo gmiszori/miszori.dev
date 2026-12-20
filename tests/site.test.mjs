@@ -223,12 +223,33 @@ test('every project shows as a sheet in its palette colour, with a preview image
   const html = readOutput('index.html');
   for (const [id, color] of [
     ['mensa', 'green'],
+    ['canis', 'indigo'],
     ['vault', 'blue'],
     ['amoeba', 'orange'],
   ]) {
     assert.match(html, new RegExp(`class="[^"]*sheet--${color}`));
     assert.ok(readFileSync(new URL(`og/${id}.png`, output)).length > 0);
   }
+});
+
+test('projects appear in their set order, with CANIS second and archived', () => {
+  const html = readOutput('index.html');
+  const order = ['mensa', 'canis', 'vault', 'amoeba'].map((id) =>
+    html.indexOf(`href="https://${id}.miszori.dev"`)
+  );
+  assert.ok(order.every((i) => i >= 0), String(order));
+  assert.deepEqual([...order].sort((x, y) => x - y), order);
+  assert.match(html, /<h3 class="sheet-title"[^>]*>CANIS<\/h3>\s*<span class="sheet-status"[^>]*>archived<\/span>/);
+});
+
+test('four projects sit in a 2×2 grid instead of leaving a near-empty row', () => {
+  const html = readOutput('index.html');
+  const sheets = [...html.matchAll(/class="sheet sheet--/g)].length;
+  assert.equal(
+    /<ul class="sheets sheets--square"/.test(html),
+    sheets === 4,
+    `${sheets} projects`
+  );
 });
 
 test('project dates are ISO, in UTC, and empty when missing', () => {

@@ -1,16 +1,16 @@
 ---
 layout: ../layouts/LegalLayout.astro
 title: Privacy policy
-description: How miszori.dev, Mensaplan Zürich, amőba and vault handle personal data.
+description: How miszori.dev, Mensaplan Zürich, amőba, vault and the CANIS website handle personal data.
 lang: en
-updated: Last updated 14 December 2026
+updated: Last updated 20 December 2026
 other:
   href: /datenschutz/
   lang: de
   label: Deutsch
 ---
 
-This policy covers my website [miszori.dev](https://miszori.dev) and my apps [Mensaplan Zürich](https://mensa.miszori.dev), [amőba](https://amoeba.miszori.dev) and [vault](https://vault.miszori.dev). They are personal, non-commercial projects. I follow the Swiss Federal Act on Data Protection (FADP) and, where it applies, the EU General Data Protection Regulation (GDPR).
+This policy covers my website [miszori.dev](https://miszori.dev), my apps [Mensaplan Zürich](https://mensa.miszori.dev), [amőba](https://amoeba.miszori.dev) and [vault](https://vault.miszori.dev), and the [CANIS website](https://canis.miszori.dev). They are personal, non-commercial projects. I follow the Swiss Federal Act on Data Protection (FADP) and, where it applies, the EU General Data Protection Regulation (GDPR).
 
 In short: there are no accounts for visitors, no advertising, no tracking cookies, and I don't sell or share your data. Your settings stay in your browser. Only Mensaplan Zürich sends a short daily summary of which features are used, with no identifier, and you can turn it off ([details](#mensaplan-statistics)). Apart from vault's retrieval records, my servers write nothing about you to disk.
 
@@ -21,17 +21,19 @@ Email: [gergo@miszori.dev](mailto:gergo@miszori.dev)
 
 Write to this address with any question about your data or to use your rights.
 
+The CANIS website belongs to CANIS, my former high school CanSat team. I run and host it on the team's behalf, so I am also responsible for it.
+
 ## Cloudflare (all sites)
 
-Every request to these sites goes through Cloudflare (Cloudflare, Inc., USA), which delivers them, protects them from attacks and provides HTTPS. miszori.dev is served entirely by Cloudflare. To do this, Cloudflare processes your IP address and technical details of each request, such as the address you open, the time, your browser (User-Agent) and the page you came from. Cloudflare acts on my behalf under its data processing addendum. For some data, such as security and abuse logs, Cloudflare is itself responsible; how it handles that data and how long it keeps it is described in [Cloudflare's privacy policy](https://www.cloudflare.com/privacypolicy/).
+Every request to these sites goes through Cloudflare (Cloudflare, Inc., USA), which delivers them, protects them from attacks and provides HTTPS. miszori.dev and the CANIS website are served entirely by Cloudflare. To do this, Cloudflare processes your IP address and technical details of each request, such as the address you open, the time, your browser (User-Agent) and the page you came from. Cloudflare acts on my behalf under its data processing addendum. For some data, such as security and abuse logs, Cloudflare is itself responsible; how it handles that data and how long it keeps it is described in [Cloudflare's privacy policy](https://www.cloudflare.com/privacypolicy/).
 
 This can mean a transfer to the USA. Cloudflare is certified under the EU–US and Swiss–US Data Privacy Frameworks, which the EU and Switzerland recognise as providing adequate protection.
 
 The legal basis is my legitimate interest in delivering the sites securely and reliably (Art. 6(1)(f) GDPR).
 
-### Cloudflare Web Analytics (miszori.dev and Mensaplan Zürich)
+### Cloudflare Web Analytics (miszori.dev, Mensaplan Zürich and CANIS)
 
-These two sites use Cloudflare Web Analytics to count page views and see roughly how they are used. It sets no cookies, stores nothing in your browser and doesn't build profiles. I only see totals, never individual visitors. A content blocker can stop it. The legal basis is my legitimate interest in knowing whether and how the sites are used (Art. 6(1)(f) GDPR).
+These three sites use Cloudflare Web Analytics to count page views and see roughly how they are used. It sets no cookies, stores nothing in your browser and doesn't build profiles. I only see totals, never individual visitors. A content blocker can stop it. The legal basis is my legitimate interest in knowing whether and how the sites are used (Art. 6(1)(f) GDPR).
 
 ## Hosting (Mensaplan Zürich, amőba and vault)
 
@@ -43,7 +45,7 @@ A shared proxy in front of the apps logs connections, but because all traffic co
 
 - **Requests and server log.** Requests go through Cloudflare, as described above, and then through the shared proxy, which passes them on still encrypted, without reading them. The app's web server logs one line per request with the time, the page, the result, the size and how long it took, so I can run the app and find errors or attacks. It doesn't log your IP address or any other detail your browser sends, such as your browser or the page you came from. Older log lines are deleted automatically once the log reaches 30 MB. The app itself never reads or stores IP addresses, browser details or cookies, and it sets no cookies.
 - **Server statistics.** The server counts its own work per minute: requests by kind of page, their result and how long they took, and its memory and CPU use. These counts contain nothing about visitors. They are kept per minute for 7 days and as daily totals for 90 days.
-- **Cloudflare Web Analytics.** The app loads Cloudflare's analytics script from static.cloudflareinsights.com, as described [above](#cloudflare-web-analytics-miszoridev-and-mensaplan-zürich).
+- **Cloudflare Web Analytics.** The app loads Cloudflare's analytics script from static.cloudflareinsights.com, as described [above](#cloudflare-web-analytics-miszoridev-mensaplan-zürich-and-canis).
 - **Settings and favourites** (language, theme, price group, diet, hidden allergens, chosen campuses, favourite canteens, starred dishes, budget and display options) are stored only in your browser (local storage, under "mp"). They are not sent anywhere, except for the short summary in the [anonymous statistics](#mensaplan-statistics) below.
 - **Location.** If you turn on "Sort canteens by distance", your browser asks for your location. The app uses it only in your browser's memory to sort the canteens and never stores or sends it.
 - **Offline use.** The app saves the menus of every day it offers, their photos and its own files in your browser (Cache Storage, under "mp-pages", "mp-photos" and "mp-static-…"), so it works offline. They contain no personal data and are not sent anywhere.
@@ -97,13 +99,22 @@ I use vault to share files and text with specific people.
 
 The legal basis is my legitimate interest in sharing files securely and knowing whether they arrived (Art. 6(1)(f) GDPR).
 
+## CANIS
+
+The CANIS website presents the team, its CanSats and its competitions. It is a static site with no server code of its own.
+
+- **Requests.** Cloudflare delivers the whole site, as described [above](#cloudflare-all-sites). There is no other server, and the site has no forms or accounts.
+- **Cloudflare Web Analytics.** The site counts page views as described [above](#cloudflare-web-analytics-miszoridev-mensaplan-zürich-and-canis).
+- **Language.** If you choose a language, it is stored in your browser (local storage), so the site opens in that language next time. It is not sent anywhere.
+- **3D models.** The CanSat models are loaded from the site itself and shown in your browser. Nothing about your use of them is sent anywhere.
+
 ## Email
 
 When you write to me, Cloudflare Email Routing forwards your email to my Gmail mailbox, and I reply from there. Google (Google LLC, USA) stores the emails in my account under its own terms; how Google handles them is described in [Google's privacy policy](https://policies.google.com/privacy). Google is certified under the EU–US and Swiss–US Data Privacy Frameworks. I use your address and message only to answer you and, for requests about your rights and security reports, to keep a record of how I handled them. I keep emails as long as I need them for that, then delete them. The legal basis is my legitimate interest in answering you (Art. 6(1)(f) GDPR) and, for requests about your rights, my legal obligation to handle them (Art. 6(1)(c) GDPR).
 
 ## Cookies and browser storage
 
-None of these sites set cookies. Mensaplan Zürich, amőba and miszori.dev (for the light or dark theme) store settings in your browser's local storage only so the site works as you set it up. Mensaplan Zürich also stores the date of its last [anonymous statistics](#mensaplan-statistics) report, and keeps menus, photos and its own files in your browser so it works offline, as described [above](#mensaplan-zürich). You can delete all of this at any time in your browser's settings for the site.
+None of these sites set cookies. Mensaplan Zürich, amőba, the CANIS website (for the language) and miszori.dev (for the light or dark theme) store settings in your browser's local storage only so the site works as you set it up. Mensaplan Zürich also stores the date of its last [anonymous statistics](#mensaplan-statistics) report, and keeps menus, photos and its own files in your browser so it works offline, as described [above](#mensaplan-zürich). You can delete all of this at any time in your browser's settings for the site.
 
 ## Who receives data
 

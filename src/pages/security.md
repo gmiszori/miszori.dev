@@ -1,17 +1,17 @@
 ---
 layout: ../layouts/LegalLayout.astro
 title: Security policy
-description: How to report a security vulnerability in miszori.dev, Mensaplan Zürich, amőba or vault.
+description: How to report a security vulnerability in miszori.dev, Mensaplan Zürich, amőba, vault or the CANIS website.
 lang: en
-updated: Last updated 8 November 2026
+updated: Last updated 20 December 2026
 ---
 
 If you find a security vulnerability in one of my sites or projects, please tell me privately so I can fix it before anyone misuses it.
 
 ## What this covers
 
-- The sites [miszori.dev](https://miszori.dev), [mensa.miszori.dev](https://mensa.miszori.dev), [amoeba.miszori.dev](https://amoeba.miszori.dev) and [vault.miszori.dev](https://vault.miszori.dev).
-- My public repositories on GitHub: [miszori.dev](https://github.com/gmiszori/miszori.dev), [mensa.miszori.dev](https://github.com/gmiszori/mensa.miszori.dev), [amoeba](https://github.com/gmiszori/amoeba), [vault.miszori.dev](https://github.com/gmiszori/vault.miszori.dev) and [webserver-proxy](https://github.com/gmiszori/webserver-proxy).
+- The sites [miszori.dev](https://miszori.dev), [mensa.miszori.dev](https://mensa.miszori.dev), [amoeba.miszori.dev](https://amoeba.miszori.dev), [vault.miszori.dev](https://vault.miszori.dev) and [canis.miszori.dev](https://canis.miszori.dev).
+- My public repositories on GitHub: [miszori.dev](https://github.com/gmiszori/miszori.dev), [mensa.miszori.dev](https://github.com/gmiszori/mensa.miszori.dev), [amoeba](https://github.com/gmiszori/amoeba), [vault.miszori.dev](https://github.com/gmiszori/vault.miszori.dev) and [webserver-proxy](https://github.com/gmiszori/webserver-proxy), and the CANIS team's [canis-website](https://github.com/CANIS-CanSat/canis-website).
 
 Only the latest version on each repository's `main` branch is supported.
 
@@ -31,7 +31,7 @@ These are personal projects that I maintain alone, so I can't promise a response
 
 ## Testing
 
-**Please test only locally, never against the live sites.** Every project runs on your own machine with Docker; the README of each repository explains how. On the live sites, please don't scan, fuzz, load-test or brute-force anything, and don't try to access other people's data or accounts. Social engineering and phishing are never allowed.
+**Please test only locally, never against the live sites.** Every project runs on your own machine; the README of each repository explains how. On the live sites, please don't scan, fuzz, load-test or brute-force anything, and don't try to access other people's data or accounts. Social engineering and phishing are never allowed.
 
 If you act in good faith and follow this policy, I consider your research authorised and won't take legal action against you. That also applies if you come across a vulnerability by accident while using a site normally.
 

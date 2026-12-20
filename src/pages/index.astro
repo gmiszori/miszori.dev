@@ -5,12 +5,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import ProjectSheet from '../components/ProjectSheet.astro';
 import { formatProjectDate } from '../utils/date';
-import { getEntries } from '../utils/projects';
+import { byProjectOrder, getEntries } from '../utils/projects';
 
 const entries = await getEntries();
 const projects = entries
   .filter((p) => p.data.type === 'project')
-  .sort((a, b) => Number(b.data.featured) - Number(a.data.featured));
+  .sort(byProjectOrder);
 const notes = entries.filter((p) => p.data.type === 'note');
 ---
 
@@ -64,7 +64,12 @@ const notes = entries.filter((p) => p.data.type === 'note');
               {projects.length} {projects.length === 1 ? 'project' : 'projects'}
             </span>
           </div>
-          <ul class="sheets">
+          <ul
+            class:list={[
+              'sheets',
+              { 'sheets--square': projects.length === 4 },
+            ]}
+          >
             {projects.map((p) => (
               <li>
                 <ProjectSheet entry={p} />
@@ -204,6 +209,42 @@ const notes = entries.filter((p) => p.data.type === 'note');
     list-style: none;
   }
 
+  /* Four projects would leave a mostly empty second row of three, so
+     they sit in two rows of two. From five on, the grid fits three a row
+     again: the container is too narrow for a fourth 300px column.
+     The wider cards get a flatter picture, cropped top and bottom, so a
+     card doesn't fill the screen; every cover keeps its icon in that band */
+  @media (min-width: 761px) {
+    .sheets--square {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sheets--square :global(.sheet-pic) {
+      aspect-ratio: 12 / 5;
+    }
+  }
+
+  /* On wide screens the picture moves beside the text as a square tile cut
+     from the middle of the cover, where every icon sits, so a card is only
+     as tall as its text */
+  @media (min-width: 1100px) {
+    .sheets--square :global(.sheet) {
+      flex-direction: row;
+      padding: 16px;
+    }
+
+    .sheets--square :global(.sheet-pic) {
+      flex: none;
+      align-self: flex-start;
+      width: 184px;
+      aspect-ratio: 1;
+    }
+
+    .sheets--square :global(.sheet-text) {
+      padding: 4px 8px 6px 0;
+    }
+  }
+
   /* Notes */
   .notes {
     list-style: none;
@@ -277,28 +318,33 @@ const notes = entries.filter((p) => p.data.type === 'note');
       gap: 16px 20px;
     }
 
-    /* A row of cards to swipe through. It runs to the screen edges, and
-       each card is narrower than the screen so the next one peeks in */
+    /* One card under the other, every project in view while scrolling,
+       each with its picture as a small square tile beside the text */
     .sheets {
-      grid-template-columns: none;
-      grid-auto-flow: column;
-      grid-auto-columns: 85%;
+      grid-template-columns: minmax(0, 1fr);
       gap: 12px;
-      margin-inline: calc(-1 * var(--page-pad));
-      padding-inline: var(--page-pad);
-      overflow-x: auto;
-      overscroll-behavior-x: contain;
-      scroll-snap-type: x mandatory;
-      scroll-padding-inline: var(--page-pad);
-      scrollbar-width: none;
     }
 
-    .sheets::-webkit-scrollbar {
-      display: none;
+    .sheets :global(.sheet) {
+      flex-direction: row;
+      gap: 14px;
+      padding: 12px;
     }
 
-    .sheets > li {
-      scroll-snap-align: start;
+    .sheets :global(.sheet-pic) {
+      flex: none;
+      align-self: flex-start;
+      width: 96px;
+      aspect-ratio: 1;
+    }
+
+    .sheets :global(.sheet-text) {
+      gap: 6px;
+      padding: 2px 4px 4px 0;
+    }
+
+    .sheets :global(.sheet-title) {
+      font-size: 1.5rem;
     }
 
     .about {
@@ -307,6 +353,32 @@ const notes = entries.filter((p) => p.data.type === 'note');
 
     .facts {
       grid-template-columns: 96px minmax(0, 1fr);
+    }
+  }
+
+  /* On the narrowest phones the text beside the tile would be a thin
+     column, so only the name sits next to it, with the description and
+     link under both at full width */
+  @media (max-width: 359px) {
+    .sheets :global(.sheet) {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1fr);
+      gap: 12px 14px;
+      align-items: center;
+    }
+
+    .sheets :global(.sheet-pic) {
+      width: 72px;
+    }
+
+    .sheets :global(.sheet-text) {
+      display: contents;
+    }
+
+    .sheets :global(.sheet-desc),
+    .sheets :global(.sheet-cta) {
+      grid-column: 1 / -1;
+      padding-inline: 2px;
     }
   }
 </style>

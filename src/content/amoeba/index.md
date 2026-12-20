@@ -2,6 +2,7 @@
 title: 'amoeba.miszori.dev'
 desc: 'Five in a row on an endless board, with online matchmaking or local play on one device.'
 type: 'project'
+order: 4
 color: 'orange'
 url: 'https://amoeba.miszori.dev'
 cover: './cover.jpg'

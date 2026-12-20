@@ -36,6 +36,7 @@ const projectInk = {
   lime: '#b6f04a',
   yellow: '#ffd84d',
   pink: '#ff86a8',
+  indigo: '#8a5cff',
 };
 
 const BLACK = '#000000';
@@ -135,7 +136,14 @@ function readProjects() {
       const field = (key) =>
         front.match(new RegExp(`^${key}:\\s*['"]?([^'"\\n]+)['"]?`, 'm'))?.[1];
       if (field('type') !== 'project') return [];
-      return [{ id: d.name, title: field('title'), color: field('color') }];
+      return [
+        {
+          id: d.name,
+          title: field('title'),
+          name: field('name'),
+          color: field('color'),
+        },
+      ];
     });
 }
 
@@ -220,7 +228,7 @@ mkdirSync(new URL('public/og/', root), { recursive: true });
 for (const project of readProjects()) {
   const ink = projectInk[project.color];
   if (!ink) throw new Error(`${project.id}: unknown color "${project.color}"`);
-  const name = project.title.replace(/\.miszori\.dev$/, '');
+  const name = project.name ?? project.title.replace(/\.miszori\.dev$/, '');
   write(
     `public/og/${project.id}.png`,
     await toPng(projectOg(name, project.title, ink), 1200, 630)
