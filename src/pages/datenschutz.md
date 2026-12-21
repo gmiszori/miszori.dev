@@ -1,16 +1,18 @@
 ---
 layout: ../layouts/LegalLayout.astro
 title: Datenschutzerklärung
-description: Wie miszori.dev, Mensaplan Zürich, amőba, vault und die CANIS-Website mit Personendaten umgehen.
+description: Wie miszori.dev, alle Subdomains und die CANIS-Website mit Personendaten umgehen.
 lang: de
-updated: Stand 20. Dezember 2026
+updated: Stand 21. Dezember 2026
 other:
   href: /privacy/
   lang: en
   label: English
 ---
 
-Diese Erklärung gilt für meine Website [miszori.dev](https://miszori.dev), meine Apps [Mensaplan Zürich](https://mensa.miszori.dev), [amőba](https://amoeba.miszori.dev) und [vault](https://vault.miszori.dev) sowie die [CANIS-Website](https://canis.miszori.dev). Es sind private, nicht kommerzielle Projekte. Ich halte mich an das Schweizer Datenschutzgesetz (DSG) und, soweit sie anwendbar ist, an die EU-Datenschutz-Grundverordnung (DSGVO).
+Diese Erklärung gilt für [miszori.dev](https://miszori.dev) und alle Websites und Apps auf den Subdomains, einschliesslich der [CANIS-Website](https://canis.miszori.dev). Es sind private, nicht kommerzielle Projekte. Ich halte mich an das Schweizer Datenschutzgesetz (DSG) und, soweit sie anwendbar ist, an die EU-Datenschutz-Grundverordnung (DSGVO).
+
+Die allgemeinen Abschnitte gelten für alle. [Mensaplan Zürich](#mensaplan-zürich), [amőba](#amőba), [vault](#vault) und [CANIS](#canis) haben zusätzlich eigene Abschnitte, die ihre Besonderheiten beschreiben.
 
 Kurz gesagt: Es gibt keine Konten für Besucherinnen und Besucher, keine Werbung und keine Tracking-Cookies, und ich verkaufe oder teile Ihre Daten nicht. Ihre Einstellungen bleiben in Ihrem Browser. Nur Mensaplan Zürich sendet täglich eine kurze Übersicht, welche Funktionen genutzt werden, ohne Kennung, und Sie können sie ausschalten ([Details](#mensaplan-statistics)). Ausser den Abrufprotokollen von vault schreiben meine Server nichts über Sie auf die Festplatte.
 
@@ -25,19 +27,19 @@ Die CANIS-Website gehört CANIS, meinem früheren CanSat-Team aus dem Gymnasium.
 
 ## Cloudflare (alle Websites)
 
-Jede Anfrage an diese Websites läuft über Cloudflare (Cloudflare, Inc., USA). Cloudflare liefert sie aus, schützt sie vor Angriffen und stellt HTTPS bereit; miszori.dev und die CANIS-Website werden vollständig von Cloudflare ausgeliefert. Dafür verarbeitet Cloudflare Ihre IP-Adresse und technische Angaben zu jeder Anfrage, etwa die aufgerufene Adresse, die Uhrzeit, Ihren Browser (User-Agent) und die Seite, von der Sie kommen. Cloudflare handelt in meinem Auftrag, gestützt auf seinen Auftragsverarbeitungsvertrag. Für manche Daten, etwa Sicherheits- und Missbrauchsprotokolle, ist Cloudflare selbst verantwortlich; wie Cloudflare diese Daten bearbeitet und wie lange es sie aufbewahrt, steht in der [Datenschutzerklärung von Cloudflare](https://www.cloudflare.com/privacypolicy/).
+Jede Anfrage an diese Websites läuft über Cloudflare (Cloudflare, Inc., USA). Cloudflare liefert sie aus, schützt sie vor Angriffen und stellt HTTPS bereit; statische Websites wie miszori.dev und die CANIS-Website werden vollständig von Cloudflare ausgeliefert. Dafür verarbeitet Cloudflare Ihre IP-Adresse und technische Angaben zu jeder Anfrage, etwa die aufgerufene Adresse, die Uhrzeit, Ihren Browser (User-Agent) und die Seite, von der Sie kommen. Cloudflare handelt in meinem Auftrag, gestützt auf seinen Auftragsverarbeitungsvertrag. Für manche Daten, etwa Sicherheits- und Missbrauchsprotokolle, ist Cloudflare selbst verantwortlich; wie Cloudflare diese Daten bearbeitet und wie lange es sie aufbewahrt, steht in der [Datenschutzerklärung von Cloudflare](https://www.cloudflare.com/privacypolicy/).
 
 Dabei können Daten in die USA übermittelt werden. Cloudflare ist unter dem EU-US- und dem Swiss-US Data Privacy Framework zertifiziert, das die EU und die Schweiz als angemessenen Schutz anerkennen.
 
 Rechtsgrundlage ist mein berechtigtes Interesse, die Websites sicher und zuverlässig auszuliefern (Art. 6 Abs. 1 lit. f DSGVO).
 
-### Cloudflare Web Analytics (miszori.dev, Mensaplan Zürich und CANIS)
+### Cloudflare Web Analytics
 
-Diese drei Websites zählen mit Cloudflare Web Analytics die Seitenaufrufe und sehen grob, wie sie genutzt werden. Dabei werden keine Cookies gesetzt, nichts in Ihrem Browser gespeichert und keine Profile erstellt. Ich sehe nur Gesamtzahlen, nie einzelne Besucherinnen oder Besucher. Ein Inhaltsblocker kann es verhindern. Rechtsgrundlage ist mein berechtigtes Interesse zu wissen, ob und wie die Websites genutzt werden (Art. 6 Abs. 1 lit. f DSGVO).
+Einige der Websites, darunter miszori.dev, Mensaplan Zürich und die CANIS-Website, zählen mit Cloudflare Web Analytics die Seitenaufrufe und zeigen mir grob, wie sie genutzt werden. Dabei werden keine Cookies gesetzt, nichts in Ihrem Browser gespeichert und keine Profile erstellt. Ich sehe nur Gesamtzahlen, nie einzelne Besucherinnen oder Besucher. Ein Inhaltsblocker kann es verhindern. Rechtsgrundlage ist mein berechtigtes Interesse zu wissen, ob und wie die Websites genutzt werden (Art. 6 Abs. 1 lit. f DSGVO).
 
-## Hosting (Mensaplan Zürich, amőba und vault)
+## Hosting (Apps mit eigenem Server)
 
-Diese Apps laufen auf einem gemieteten Server in einem Rechenzentrum in Ungarn (EU). Der Hosting-Anbieter speichert die unten beschriebenen Daten in meinem Auftrag.
+Apps, die einen eigenen Server brauchen, etwa Mensaplan Zürich, amőba und vault, laufen auf einem gemieteten Server in einem Rechenzentrum in Ungarn (EU). Der Hosting-Anbieter speichert die unten beschriebenen Daten in meinem Auftrag.
 
 Ein gemeinsamer Proxy vor den Apps protokolliert Verbindungen. Weil der ganze Verkehr über Cloudflare kommt, sieht er nur die Adressen von Cloudflare, nicht Ihre.
 
@@ -45,7 +47,7 @@ Ein gemeinsamer Proxy vor den Apps protokolliert Verbindungen. Weil der ganze Ve
 
 - **Anfragen und Server-Log.** Anfragen laufen über Cloudflare, wie oben beschrieben, und dann über den gemeinsamen Proxy, der sie verschlüsselt weiterreicht, ohne sie zu lesen. Der Webserver der App protokolliert pro Anfrage eine Zeile mit der Uhrzeit, der Seite, dem Ergebnis, der Grösse und der Dauer, damit ich die App betreiben und Fehler oder Angriffe finden kann. Ihre IP-Adresse und andere Angaben, die Ihr Browser mitsendet, etwa Ihren Browser oder die Seite, von der Sie kommen, protokolliert er nicht. Ältere Log-Zeilen werden automatisch gelöscht, sobald das Log 30 MB erreicht. Die App selbst liest und speichert nie IP-Adressen, Browserangaben oder Cookies und setzt keine Cookies.
 - **Serverstatistik.** Der Server zählt seine eigene Arbeit pro Minute: Anfragen nach Art der Seite, ihr Ergebnis und ihre Dauer sowie seinen Arbeitsspeicher- und CPU-Verbrauch. Diese Zahlen enthalten nichts über Besucherinnen und Besucher. Sie werden 7 Tage lang pro Minute und 90 Tage lang als Tagessummen aufbewahrt.
-- **Cloudflare Web Analytics.** Die App lädt das Analyse-Skript von Cloudflare von static.cloudflareinsights.com, wie [oben](#cloudflare-web-analytics-miszoridev-mensaplan-zürich-und-canis) beschrieben.
+- **Cloudflare Web Analytics.** Die App lädt das Analyse-Skript von Cloudflare von static.cloudflareinsights.com, wie [oben](#cloudflare-web-analytics) beschrieben.
 - **Einstellungen und Favoriten** (Sprache, Darstellung, Preisgruppe, Ernährung, ausgeblendete Allergene, gewählte Standorte, Lieblingsmensen, markierte Gerichte, Budget und Anzeigeoptionen) werden nur in Ihrem Browser gespeichert (Local Storage, unter «mp»). Sie werden nirgendwohin gesendet, ausser der kurzen Übersicht in der [anonymen Statistik](#mensaplan-statistics) unten.
 - **Standort.** Wenn Sie «Mensen nach Entfernung sortieren» einschalten, fragt Ihr Browser nach Ihrem Standort. Die App nutzt ihn nur im Arbeitsspeicher Ihres Browsers, um die Mensen zu sortieren, und speichert oder sendet ihn nie.
 - **Offline-Nutzung.** Die App speichert die Menüs aller angebotenen Tage, ihre Fotos und ihre eigenen Dateien in Ihrem Browser (Cache Storage, unter «mp-pages», «mp-photos» und «mp-static-…»), damit sie offline funktioniert. Sie enthalten keine Personendaten und werden nirgendwohin gesendet.
@@ -104,7 +106,7 @@ Rechtsgrundlage ist mein berechtigtes Interesse, Dateien sicher zu teilen und zu
 Die CANIS-Website stellt das Team, seine CanSats und seine Wettbewerbe vor. Sie ist eine statische Website ohne eigenen Servercode.
 
 - **Anfragen.** Cloudflare liefert die ganze Website aus, wie [oben](#cloudflare-alle-websites) beschrieben. Es gibt keinen weiteren Server, und die Website hat keine Formulare und keine Konten.
-- **Cloudflare Web Analytics.** Die Website zählt Seitenaufrufe, wie [oben](#cloudflare-web-analytics-miszoridev-mensaplan-zürich-und-canis) beschrieben.
+- **Cloudflare Web Analytics.** Die Website zählt Seitenaufrufe, wie [oben](#cloudflare-web-analytics) beschrieben.
 - **Sprache.** Wenn Sie eine Sprache wählen, wird sie in Ihrem Browser gespeichert (Local Storage), damit die Website beim nächsten Mal in dieser Sprache öffnet. Sie wird nirgendwohin gesendet.
 - **3D-Modelle.** Die CanSat-Modelle werden von der Website selbst geladen und in Ihrem Browser angezeigt. Über Ihre Nutzung wird nichts gesendet.
 
@@ -114,7 +116,7 @@ Wenn Sie mir schreiben, leitet Cloudflare Email Routing Ihre E-Mail an mein Gmai
 
 ## Cookies und Browserspeicher
 
-Keine dieser Websites setzt Cookies. Mensaplan Zürich, amőba, die CANIS-Website (für die Sprache) und miszori.dev (für das helle oder dunkle Design) speichern Einstellungen im Local Storage Ihres Browsers, nur damit die Website so funktioniert, wie Sie sie eingestellt haben. Mensaplan Zürich speichert ausserdem das Datum ihres letzten Berichts der [anonymen Statistik](#mensaplan-statistics) und hält Menüs, Fotos und ihre eigenen Dateien in Ihrem Browser bereit, damit sie offline funktioniert, wie [oben](#mensaplan-zürich) beschrieben. Sie können all dies jederzeit in den Website-Einstellungen Ihres Browsers löschen.
+Keine dieser Websites setzt Cookies. Einige speichern Einstellungen im Local Storage Ihres Browsers, etwa das helle oder dunkle Design auf miszori.dev oder die Sprache auf der CANIS-Website, nur damit die Website so funktioniert, wie Sie sie eingestellt haben. Mensaplan Zürich speichert ausserdem das Datum ihres letzten Berichts der [anonymen Statistik](#mensaplan-statistics) und hält Menüs, Fotos und ihre eigenen Dateien in Ihrem Browser bereit, damit sie offline funktioniert, wie [oben](#mensaplan-zürich) beschrieben. Sie können all dies jederzeit in den Website-Einstellungen Ihres Browsers löschen.
 
 ## Wer Daten erhält
 

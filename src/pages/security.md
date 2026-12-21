@@ -1,17 +1,17 @@
 ---
 layout: ../layouts/LegalLayout.astro
 title: Security policy
-description: How to report a security vulnerability in miszori.dev, Mensaplan Zürich, amőba, vault or the CANIS website.
+description: How to report a security vulnerability in miszori.dev, any of its subdomains or the CANIS website.
 lang: en
-updated: Last updated 20 December 2026
+updated: Last updated 21 December 2026
 ---
 
 If you find a security vulnerability in one of my sites or projects, please tell me privately so I can fix it before anyone misuses it.
 
 ## What this covers
 
-- The sites [miszori.dev](https://miszori.dev), [mensa.miszori.dev](https://mensa.miszori.dev), [amoeba.miszori.dev](https://amoeba.miszori.dev), [vault.miszori.dev](https://vault.miszori.dev) and [canis.miszori.dev](https://canis.miszori.dev).
-- My public repositories on GitHub: [miszori.dev](https://github.com/gmiszori/miszori.dev), [mensa.miszori.dev](https://github.com/gmiszori/mensa.miszori.dev), [amoeba](https://github.com/gmiszori/amoeba), [vault.miszori.dev](https://github.com/gmiszori/vault.miszori.dev) and [webserver-proxy](https://github.com/gmiszori/webserver-proxy), and the CANIS team's [canis-website](https://github.com/CANIS-CanSat/canis-website).
+- [miszori.dev](https://miszori.dev) and every site and app on its subdomains, including the CANIS team's website, [canis.miszori.dev](https://canis.miszori.dev), which I run.
+- The public GitHub repositories with the source of these sites, including the shared [webserver-proxy](https://github.com/gmiszori/webserver-proxy) in front of the apps and the CANIS team's [canis-website](https://github.com/CANIS-CanSat/canis-website).
 
 Only the latest version on each repository's `main` branch is supported.
 
