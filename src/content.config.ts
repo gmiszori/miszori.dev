@@ -31,7 +31,6 @@ const projects = defineCollection({
         type: z.enum(['note', 'project']).default('note'),
         url: z.string().url().optional(),
         status: z.enum(['Live', 'Preview', 'In progress', 'Archived']).optional(),
-        featured: z.boolean().default(false),
         // Position on the home page; projects without one come last
         order: z.number().int().optional(),
         color: z.enum(projectColors).optional(),

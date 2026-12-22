@@ -5,7 +5,3 @@ allowBuilds:
   esbuild: true
   sharp: true
   workerd: true
-
-# satori pins fflate 0.7.3, which has GHSA-px8p-9vwx-vf98; drop once satori updates
-overrides:
-  'fflate@<0.7.5': 0.7.5

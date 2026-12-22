@@ -23,7 +23,10 @@ const {
 } = Astro.props;
 const ogLocale = lang === 'de' ? 'de_CH' : 'en_US';
 
-const site = Astro.site || 'https://miszori.dev';
+// The site's address comes from `site` in astro.config.mjs
+const site = Astro.site;
+if (!site) throw new Error('Set `site` in astro.config.mjs');
+const home = site.origin;
 const canonicalURL = new URL(Astro.url.pathname, site);
 const imageURL = new URL('/og-image.png', site);
 
@@ -31,23 +34,23 @@ const imageURL = new URL('/og-image.png', site);
 const graph: Record<string, unknown>[] = [
   {
     '@type': 'WebSite',
-    '@id': 'https://miszori.dev/#website',
-    url: 'https://miszori.dev',
+    '@id': `${home}/#website`,
+    url: home,
     name: 'Gergő Miszori',
-    hasPart: [{ '@id': 'https://miszori.dev/#webpage' }],
+    hasPart: [{ '@id': `${home}/#webpage` }],
   },
   {
     '@type': 'ProfilePage',
-    '@id': 'https://miszori.dev/#webpage',
-    url: 'https://miszori.dev',
+    '@id': `${home}/#webpage`,
+    url: home,
     name: 'Gergő Miszori',
-    isPartOf: { '@id': 'https://miszori.dev/#website' },
+    isPartOf: { '@id': `${home}/#website` },
     mainEntity: {
       '@type': 'Person',
-      '@id': 'https://miszori.dev/#person',
+      '@id': `${home}/#person`,
       name: 'Gergő Miszori',
       jobTitle: 'Computer Science Student',
-      url: 'https://miszori.dev',
+      url: home,
       sameAs: [
         'https://github.com/gmiszori',
         'https://www.linkedin.com/in/gmiszori/',
@@ -68,8 +71,8 @@ if (article) {
     inLanguage: lang,
     datePublished: article.published?.toISOString(),
     keywords: article.tags?.length ? article.tags.join(', ') : undefined,
-    author: { '@id': 'https://miszori.dev/#person' },
-    isPartOf: { '@id': 'https://miszori.dev/#website' },
+    author: { '@id': `${home}/#person` },
+    isPartOf: { '@id': `${home}/#website` },
   });
 }
 // Escaping < keeps the JSON from closing the script element early
@@ -116,7 +119,7 @@ const jsonLd = JSON.stringify({
         />
       )
     }
-    {article && <meta property="article:author" content="https://miszori.dev" />}
+    {article && <meta property="article:author" content={home} />}
     {
       article?.tags?.map((tag) => (
         <meta property="article:tag" content={tag} />

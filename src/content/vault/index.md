@@ -6,7 +6,6 @@ order: 3
 color: 'blue'
 url: 'https://vault.miszori.dev'
 status: 'Preview'
-featured: true
 cover: './cover.jpg'
 coverLight: './cover-light.jpg'
 ---

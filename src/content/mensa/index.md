@@ -5,7 +5,6 @@ type: 'project'
 order: 1
 color: 'green'
 url: 'https://mensa.miszori.dev'
-featured: true
 cover: './cover.jpg'
 coverLight: './cover-light.jpg'
 ---

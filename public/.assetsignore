@@ -1,0 +1,2 @@
+# Files Wrangler must never upload as public assets (gitignore syntax)
+.DS_Store

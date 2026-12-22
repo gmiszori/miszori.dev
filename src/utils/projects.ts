@@ -5,9 +5,7 @@ export type Entry = CollectionEntry<'projects'>;
 // All entries, newest first
 export async function getEntries(): Promise<Entry[]> {
   return (await getCollection('projects')).sort(
-    (a, b) =>
-      new Date(b.data.date ?? 0).getTime() -
-      new Date(a.data.date ?? 0).getTime()
+    (a, b) => (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0)
   );
 }
 
@@ -22,11 +20,9 @@ export function shortName(entry: Entry): string {
   return entry.data.name ?? entry.data.title.replace(/\.miszori\.dev$/, '');
 }
 
-// Home page order: by `order`, then featured projects first
+// Home page order: by `order`; projects without one keep their date order
+// (two missing orders give Infinity - Infinity = NaN, hence the || 0)
 export function byProjectOrder(a: Entry, b: Entry): number {
   const position = (e: Entry) => e.data.order ?? Number.POSITIVE_INFINITY;
-  return (
-    position(a) - position(b) ||
-    Number(b.data.featured) - Number(a.data.featured)
-  );
+  return position(a) - position(b) || 0;
 }
