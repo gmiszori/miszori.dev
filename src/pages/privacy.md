@@ -3,7 +3,7 @@ layout: ../layouts/LegalLayout.astro
 title: Privacy policy
 description: How miszori.dev, all its subdomains and the CANIS website handle personal data.
 lang: en
-updated: Last updated 22 December 2026
+updated: Last updated 26 December 2026
 other:
   href: /datenschutz/
   lang: de
@@ -46,8 +46,9 @@ A shared proxy in front of the apps logs connections, but because all traffic co
 ## Mensaplan Zürich
 
 - **Requests and server log.** Requests go through Cloudflare, as described above. The app's web server logs one line per request with the time, the page, the result, the size and how long it took, so I can run the app and find errors or attacks. It doesn't log your IP address or any other detail your browser sends, such as your browser or the page you came from. Older log lines are deleted automatically once the log reaches 30 MB. The app's warnings and errors are also saved separately, likewise without IP addresses or browser details, and deleted after 30 days. The app itself never reads or stores IP addresses, browser details or cookies, and it sets no cookies.
-- **Settings and favourites** (language, theme, price group, diet, hidden allergens, chosen campuses, favourite canteens, starred dishes, budget and display options) are stored only in your browser (local storage, under "mp"). They are not sent anywhere, except for the short summary in the [anonymous statistics](#mensaplan-statistics) and, if you use one, your [sync chain](#mensaplan-sync), both described below.
-- **What the app remembers.** Also only in your browser (local storage), the app keeps how often you opened dishes of each canteen, to list the ones you use most first (under "mp-opens"; older counts fade over time), which tips you have seen ("mp-tips") and the last version whose news you were shown ("mp-news"). None of this is sent anywhere or synced.
+- **Settings and favourites** (language, theme, price group, diet, hidden allergens, chosen campuses, favourite canteens, starred dishes, budget, what matters to you in a dish and display options) are stored only in your browser (local storage, under "mp"). They are not sent anywhere, except for the short summary in the [anonymous statistics](#mensaplan-statistics) and, if you use one, your [sync chain](#mensaplan-sync), both described below.
+- **What the app remembers.** Also only in your browser (local storage), the app keeps how often you opened dishes of each canteen, by weekday and meal, to list the ones you usually look at on that day first (under "mp-habits", in older versions "mp-opens"; older counts fade over time), which tips you have seen ("mp-tips") and the last version whose news you were shown ("mp-news"). None of this is sent anywhere or synced.
+- **Search.** The search runs in your browser. What you type is not stored or sent anywhere.
 - **Location.** If you turn on "Sort canteens by distance", your browser asks for your location. The app uses it only in your browser's memory to sort the canteens and never stores or sends it.
 - **Offline use.** The app saves menus, their photos and its own files in your browser (Cache Storage, under names starting with "mp-"), so it works offline. They contain no personal data and are not sent anywhere.
 
@@ -55,7 +56,7 @@ A shared proxy in front of the apps logs connections, but because all traffic co
 
 A sync chain keeps your settings the same on several devices, without an account. It is optional: nothing is synced until you create or join a chain in the app's settings.
 
-**What is synced.** Your language, price group, diet, hidden allergens, chosen campuses, budget, favourite canteens, starred dishes and most display options, with the time each was last changed, and which canteens and dishes you recently unstarred. The allergens you hide may say something about your health. Your theme, sorting by distance, expanded dishes and the statistics setting are not synced.
+**What is synced.** Your language, price group, diet, hidden allergens, chosen campuses, budget, what matters to you in a dish, favourite canteens, starred dishes and most display options, with the time each was last changed, and which canteens and dishes you recently unstarred. The allergens you hide and what matters to you in a dish, such as little salt, may say something about your health. Your theme, sorting by distance, expanded dishes and the statistics setting are not synced.
 
 **Encryption.** Your browser encrypts all of this before sending it. The key comes from a random secret that is only on your devices and in the chain's link and QR code. In the link, it is in the part after "#", which browsers don't send to servers, and the app removes it from the address as soon as the link is opened. The server therefore stores only encrypted data and can't read it.
 
@@ -77,19 +78,20 @@ To see which features are used and what to improve, the app sends me a short rep
 
 **What is sent.** These answers, and nothing else:
 
+- whether you use a phone or a computer; your browser works this out from the shape of your screen, and neither the shape nor the size is sent
 - whether you opened Mensaplan from your home screen (yes or no)
 - your language (English or German)
 - your theme (system, light or dark)
 - your price group (student, staff or external)
 - your diet filter (all, vegetarian or vegan)
-- for each of these, only whether it is on (yes or no): hiding allergens, only some campuses, sorting by distance, only canteens open now, a budget limit, the search bar, expanded dishes, footer removed, protein per franc, nutrition hidden, messages about new features, the hidden "Informatiker" mode
+- for each of these, only whether it is on (yes or no): hiding allergens, only some campuses, sorting by distance, only canteens open now, a budget limit, sorting dishes by what matters to you, the search bar, expanded dishes, footer removed, protein per franc, nutrition hidden, messages about new features, the hidden "Informatiker" mode
 - how many canteens and how many dishes you have starred, in ranges: 0, 1, 2, 3–5, 6–10 or 11 and more
 - how often you did each of these since your browser's last report, in the same ranges: opened a canteen's week, shared a dish, opened a dish someone shared, opened a dish of the coming days from the search, starred a dish
 - how often the app went offline and how often its script had an error since then, in the same ranges, and where in the script the last error happened (the part and the line)
 - the version number of the report format
 - the solution of a small random puzzle that prevents spam
 
-**What is never sent.** Which allergens, campuses, canteens or dishes you chose, opened, starred or shared, or how much your budget is. Not the text of an error. No ID, cookie or fingerprint. Not your location.
+**What is never sent.** Which allergens, campuses, canteens or dishes you chose, opened, starred or shared, how much your budget is, or what matters to you in a dish. Not what you search for. Not the text of an error. No ID, cookie or fingerprint. Not your location.
 
 **What the server does with it.** Each answer is added on its own to that day's totals, for example "vegetarian: one more". The answers are never stored together or combined with each other, so no one's set of answers can be pieced back together. The server also counts, on its own, the 10-minute slot (Zurich time) in which the report arrived. Nothing else about the request is kept: no IP address and no other detail your browser sends. Like every request, the report goes through Cloudflare, which sees your IP address, as described [above](#cloudflare-all-sites).
 
@@ -99,7 +101,7 @@ To see which features are used and what to improve, the app sends me a short rep
 
 **In your browser.** The app stores the date of its last report in local storage (under "mp-stats"), only so it doesn't send the report twice on the same day. This date is not sent anywhere. The counts for the next report, and where the last error happened, are also kept in local storage (under "mp-counts") until they are sent.
 
-**Legal basis.** My legitimate interest in knowing which features are used, so I can improve Mensaplan (Art. 6(1)(f) GDPR). You can object at any time, simply by turning the setting off; under the FADP, I may not process your data against your express objection (Art. 30(2)(b) FADP). For storing the date and the counts in your browser, Swiss law requires that you are told about them and their purpose and can refuse them (Art. 45c of the Telecommunications Act, TCA): this section tells you, and the setting lets you refuse.
+**Legal basis.** My legitimate interest in knowing which features are used, so I can improve Mensaplan (Art. 6(1)(f) GDPR). You can object at any time, simply by turning the setting off; under the FADP, I may not process your data against your express objection (Art. 30(2)(b) FADP). For storing the date and the counts in your browser and reading the shape of your screen, Swiss law requires that you are told about this and its purpose and can refuse it (Art. 45c of the Telecommunications Act, TCA): this section tells you, and the setting lets you refuse.
 
 ## amőba
 

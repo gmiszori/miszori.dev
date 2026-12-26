@@ -3,7 +3,7 @@ layout: ../layouts/LegalLayout.astro
 title: Datenschutzerklärung
 description: Wie miszori.dev, alle Subdomains und die CANIS-Website mit Personendaten umgehen.
 lang: de
-updated: Stand 22. Dezember 2026
+updated: Stand 26. Dezember 2026
 other:
   href: /privacy/
   lang: en
@@ -46,8 +46,9 @@ Ein gemeinsamer Proxy vor den Apps protokolliert Verbindungen. Weil der ganze Ve
 ## Mensaplan Zürich
 
 - **Anfragen und Server-Log.** Anfragen laufen über Cloudflare, wie oben beschrieben. Der Webserver der App protokolliert pro Anfrage eine Zeile mit der Uhrzeit, der Seite, dem Ergebnis, der Grösse und der Dauer, damit ich die App betreiben und Fehler oder Angriffe finden kann. Ihre IP-Adresse und andere Angaben, die Ihr Browser mitsendet, etwa Ihren Browser oder die Seite, von der Sie kommen, protokolliert er nicht. Ältere Log-Zeilen werden automatisch gelöscht, sobald das Log 30 MB erreicht. Warnungen und Fehler der App werden zusätzlich separat gespeichert, ebenfalls ohne IP-Adressen und Browserangaben, und nach 30 Tagen gelöscht. Die App selbst liest und speichert nie IP-Adressen, Browserangaben oder Cookies und setzt keine Cookies.
-- **Einstellungen und Favoriten** (Sprache, Darstellung, Preisgruppe, Ernährung, ausgeblendete Allergene, gewählte Standorte, Lieblingsmensen, markierte Gerichte, Budget und Anzeigeoptionen) werden nur in Ihrem Browser gespeichert (Local Storage, unter «mp»). Sie werden nirgendwohin gesendet, ausser der kurzen Übersicht in der [anonymen Statistik](#mensaplan-statistics) und, falls Sie eine nutzen, Ihrer [Sync-Kette](#mensaplan-sync); beide sind unten beschrieben.
-- **Was sich die App merkt.** Ebenfalls nur in Ihrem Browser (Local Storage) hält die App fest, wie oft Sie Gerichte jeder Mensa geöffnet haben, um die meistgenutzten zuerst zu zeigen (unter «mp-opens»; ältere Zählungen verblassen mit der Zeit), welche Tipps Sie gesehen haben («mp-tips») und die letzte Version, deren Neuigkeiten Ihnen gezeigt wurden («mp-news»). Nichts davon wird irgendwohin gesendet oder synchronisiert.
+- **Einstellungen und Favoriten** (Sprache, Darstellung, Preisgruppe, Ernährung, ausgeblendete Allergene, gewählte Standorte, Lieblingsmensen, markierte Gerichte, Budget, was Ihnen bei einem Gericht wichtig ist, und Anzeigeoptionen) werden nur in Ihrem Browser gespeichert (Local Storage, unter «mp»). Sie werden nirgendwohin gesendet, ausser der kurzen Übersicht in der [anonymen Statistik](#mensaplan-statistics) und, falls Sie eine nutzen, Ihrer [Sync-Kette](#mensaplan-sync); beide sind unten beschrieben.
+- **Was sich die App merkt.** Ebenfalls nur in Ihrem Browser (Local Storage) hält die App fest, wie oft Sie Gerichte jeder Mensa geöffnet haben, nach Wochentag und Mahlzeit, um die zuerst zu zeigen, die Sie an diesem Tag meistens ansehen (unter «mp-habits», in älteren Versionen «mp-opens»; ältere Zählungen verblassen mit der Zeit), welche Tipps Sie gesehen haben («mp-tips») und die letzte Version, deren Neuigkeiten Ihnen gezeigt wurden («mp-news»). Nichts davon wird irgendwohin gesendet oder synchronisiert.
+- **Suche.** Die Suche läuft in Ihrem Browser. Was Sie eingeben, wird weder gespeichert noch irgendwohin gesendet.
 - **Standort.** Wenn Sie «Mensen nach Entfernung sortieren» einschalten, fragt Ihr Browser nach Ihrem Standort. Die App nutzt ihn nur im Arbeitsspeicher Ihres Browsers, um die Mensen zu sortieren, und speichert oder sendet ihn nie.
 - **Offline-Nutzung.** Die App speichert Menüs, deren Fotos und ihre eigenen Dateien in Ihrem Browser (Cache Storage, unter Namen, die mit «mp-» beginnen), damit sie offline funktioniert. Sie enthalten keine Personendaten und werden nirgendwohin gesendet.
 
@@ -55,7 +56,7 @@ Ein gemeinsamer Proxy vor den Apps protokolliert Verbindungen. Weil der ganze Ve
 
 Eine Sync-Kette hält Ihre Einstellungen auf mehreren Geräten gleich, ohne Konto. Sie ist freiwillig: Es wird nichts synchronisiert, bis Sie in den Einstellungen der App eine Kette erstellen oder einer beitreten.
 
-**Was synchronisiert wird.** Ihre Sprache, Preisgruppe, Ernährung, ausgeblendeten Allergene, gewählten Standorte, Ihr Budget, Ihre Lieblingsmensen, markierten Gerichte und die meisten Anzeigeoptionen, jeweils mit der Zeit der letzten Änderung, sowie die Mensen und Gerichte, deren Markierung Sie kürzlich entfernt haben. Die Allergene, die Sie ausblenden, können etwas über Ihre Gesundheit aussagen. Darstellung, Sortierung nach Entfernung, ausgeklappte Gerichte und die Einstellung zur Statistik werden nicht synchronisiert.
+**Was synchronisiert wird.** Ihre Sprache, Preisgruppe, Ernährung, ausgeblendeten Allergene, gewählten Standorte, Ihr Budget, was Ihnen bei einem Gericht wichtig ist, Ihre Lieblingsmensen, markierten Gerichte und die meisten Anzeigeoptionen, jeweils mit der Zeit der letzten Änderung, sowie die Mensen und Gerichte, deren Markierung Sie kürzlich entfernt haben. Die Allergene, die Sie ausblenden, und was Ihnen bei einem Gericht wichtig ist, etwa wenig Salz, können etwas über Ihre Gesundheit aussagen. Darstellung, Sortierung nach Entfernung, ausgeklappte Gerichte und die Einstellung zur Statistik werden nicht synchronisiert.
 
 **Verschlüsselung.** Ihr Browser verschlüsselt all dies, bevor er es sendet. Der Schlüssel entsteht aus einem zufälligen Geheimnis, das nur auf Ihren Geräten und im Link und QR-Code der Kette steht. Im Link steht es im Teil nach «#», den Browser nicht an Server senden, und die App entfernt es aus der Adresse, sobald der Link geöffnet wird. Der Server speichert deshalb nur verschlüsselte Daten und kann sie nicht lesen.
 
@@ -77,19 +78,20 @@ Um zu sehen, welche Funktionen genutzt werden und was ich verbessern kann, sende
 
 **Was gesendet wird.** Diese Antworten und sonst nichts:
 
+- ob Sie ein Handy oder einen Computer nutzen; Ihr Browser leitet das aus der Form Ihres Bildschirms ab, und weder die Form noch die Grösse wird gesendet
 - ob Sie Mensaplan vom Home-Bildschirm aus geöffnet haben (ja oder nein)
 - Ihre Sprache (Englisch oder Deutsch)
 - Ihre Darstellung (System, hell oder dunkel)
 - Ihre Preisgruppe (Studierende, Mitarbeitende oder Externe)
 - Ihr Ernährungsfilter (alle, vegetarisch oder vegan)
-- für jede dieser Optionen nur, ob sie eingeschaltet ist (ja oder nein): Allergene ausblenden, nur einige Standorte, nach Entfernung sortieren, nur jetzt geöffnete Mensen, ein Budgetlimit, die Suchleiste, ausgeklappte Gerichte, Fusszeile entfernt, Protein pro Franken, Nährwerte ausgeblendet, Hinweise auf neue Funktionen, der versteckte «Informatiker»-Modus
+- für jede dieser Optionen nur, ob sie eingeschaltet ist (ja oder nein): Allergene ausblenden, nur einige Standorte, nach Entfernung sortieren, nur jetzt geöffnete Mensen, ein Budgetlimit, Gerichte danach sortieren, was Ihnen wichtig ist, die Suchleiste, ausgeklappte Gerichte, Fusszeile entfernt, Protein pro Franken, Nährwerte ausgeblendet, Hinweise auf neue Funktionen, der versteckte «Informatiker»-Modus
 - wie viele Mensen und wie viele Gerichte Sie markiert haben, in Bereichen: 0, 1, 2, 3–5, 6–10 oder 11 und mehr
 - wie oft Sie Folgendes seit dem letzten Bericht Ihres Browsers getan haben, in denselben Bereichen: die Woche einer Mensa geöffnet, ein Gericht geteilt, ein geteiltes Gericht geöffnet, ein Gericht der nächsten Tage aus der Suche geöffnet, ein Gericht markiert
 - wie oft die App seither offline ging und wie oft ihr Skript einen Fehler hatte, in denselben Bereichen, und wo im Skript der letzte Fehler auftrat (der Teil und die Zeile)
 - die Versionsnummer des Berichtsformats
 - die Lösung eines kleinen zufälligen Rätsels, das Spam verhindert
 
-**Was nie gesendet wird.** Welche Allergene, Standorte, Mensen oder Gerichte Sie gewählt, geöffnet, markiert oder geteilt haben oder wie hoch Ihr Budget ist. Nicht der Text eines Fehlers. Keine ID, kein Cookie und kein Fingerprint. Nicht Ihr Standort.
+**Was nie gesendet wird.** Welche Allergene, Standorte, Mensen oder Gerichte Sie gewählt, geöffnet, markiert oder geteilt haben, wie hoch Ihr Budget ist oder was Ihnen bei einem Gericht wichtig ist. Nicht, wonach Sie suchen. Nicht der Text eines Fehlers. Keine ID, kein Cookie und kein Fingerprint. Nicht Ihr Standort.
 
 **Was der Server damit macht.** Jede Antwort wird einzeln zu den Summen dieses Tages gezählt, zum Beispiel «vegetarisch: eins mehr». Die Antworten werden nie zusammen gespeichert oder miteinander verknüpft, sodass sich niemandes Antworten wieder zusammensetzen lassen. Der Server zählt ausserdem, ebenfalls einzeln, das 10-Minuten-Fenster (Zürcher Zeit), in dem der Bericht ankam. Sonst wird nichts über die Anfrage aufbewahrt: keine IP-Adresse und keine anderen Angaben, die Ihr Browser mitsendet. Wie jede Anfrage läuft der Bericht über Cloudflare, das Ihre IP-Adresse sieht, wie [oben](#cloudflare-alle-websites) beschrieben.
 
@@ -99,7 +101,7 @@ Um zu sehen, welche Funktionen genutzt werden und was ich verbessern kann, sende
 
 **In Ihrem Browser.** Die App speichert das Datum ihres letzten Berichts im Local Storage (unter «mp-stats»), nur damit sie den Bericht nicht zweimal am selben Tag sendet. Dieses Datum wird nirgendwohin gesendet. Die Zählungen für den nächsten Bericht und die Stelle des letzten Fehlers liegen ebenfalls im Local Storage (unter «mp-counts»), bis sie gesendet werden.
 
-**Rechtsgrundlage.** Mein berechtigtes Interesse zu wissen, welche Funktionen genutzt werden, damit ich Mensaplan verbessern kann (Art. 6 Abs. 1 lit. f DSGVO). Sie können jederzeit widersprechen, einfach indem Sie die Einstellung ausschalten; nach dem DSG darf ich Ihre Daten nicht gegen Ihren ausdrücklichen Widerspruch bearbeiten (Art. 30 Abs. 2 lit. b DSG). Für das Speichern des Datums und der Zählungen in Ihrem Browser verlangt das Schweizer Recht, dass Sie darüber und über den Zweck informiert werden und es ablehnen können (Art. 45c Fernmeldegesetz, FMG): Dieser Abschnitt informiert Sie, und mit der Einstellung können Sie es ablehnen.
+**Rechtsgrundlage.** Mein berechtigtes Interesse zu wissen, welche Funktionen genutzt werden, damit ich Mensaplan verbessern kann (Art. 6 Abs. 1 lit. f DSGVO). Sie können jederzeit widersprechen, einfach indem Sie die Einstellung ausschalten; nach dem DSG darf ich Ihre Daten nicht gegen Ihren ausdrücklichen Widerspruch bearbeiten (Art. 30 Abs. 2 lit. b DSG). Für das Speichern des Datums und der Zählungen in Ihrem Browser und das Auslesen der Form Ihres Bildschirms verlangt das Schweizer Recht, dass Sie darüber und über den Zweck informiert werden und es ablehnen können (Art. 45c Fernmeldegesetz, FMG): Dieser Abschnitt informiert Sie, und mit der Einstellung können Sie es ablehnen.
 
 ## amőba
 
