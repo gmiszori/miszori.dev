@@ -20,7 +20,7 @@
     "@astrojs/sitemap": "^3.7.8",
     "@fontsource-variable/instrument-sans": "^5.3.1",
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
-    "astro": "^7.5.2",
+    "astro": "^7.5.3",
     "sharp": "^0.35.6"
   },
   "devDependencies": {
@@ -28,7 +28,7 @@
     "@resvg/resvg-js": "^2.6.2",
     "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
-    "satori": "^0.66.0",
-    "wrangler": "^4.174.0"
+    "satori": "^0.67.1",
+    "wrangler": "^4.177.0"
   }
 }
